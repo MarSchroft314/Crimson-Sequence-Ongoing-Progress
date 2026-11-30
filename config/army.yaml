@@ -1,0 +1,434 @@
+version: "2.0"
+max_squad_size: 4
+units:
+  clockwork_vanguard:
+    id: clockwork_vanguard
+    name: "Clockwork Vanguard"
+    unit_type: human
+    role: tank
+    faction: "Steam & Machinery Guild"
+    recruit_cost: 70
+    attack_range: 1
+    sprite: "res://assets/sprites/army/clockwork_vanguard.png"
+    lore: "Brass-plated automatons forged by Backlund guilds to anchor dungeon breaches."
+    base_stats:
+      max_hp: 95
+      atk: 14
+      def: 9
+      speed: 90
+      crit_chance: 0.10
+      dodge_chance: 0.05
+    ability:
+      id: shield_bash
+      name: "Iron Bulwark Slam"
+      cooldown: 3
+      description: "Strikes adjacent monsters with riveted steel and briefly stuns them."
+      effects:
+        - opcode: damage
+          amount: 10
+          scale_atk: 1.0
+          damage_type: PHYSICAL
+        - opcode: apply_status
+          status: STUNNED
+          duration: 1
+          potency: 1
+          target: target
+
+  nighthawk_rifleman:
+    id: nighthawk_rifleman
+    name: "Nighthawk Rifleman"
+    unit_type: human
+    role: ranged
+    faction: "Church Nighthawks"
+    recruit_cost: 80
+    attack_range: 3
+    sprite: "res://assets/sprites/army/nighthawk_rifleman.png"
+    lore: "Trench-coated marksmen firing silver-etched demon-hunting cartridges from cover."
+    base_stats:
+      max_hp: 65
+      atk: 19
+      def: 4
+      speed: 110
+      crit_chance: 0.22
+      dodge_chance: 0.10
+    ability:
+      id: silver_volley
+      name: "Silver-Etched Shot"
+      cooldown: 2
+      description: "Piercing long-range rifle blast dealing Occult damage."
+      effects:
+        - opcode: damage
+          amount: 12
+          scale_atk: 1.1
+          damage_type: OCCULT
+
+  sanguine_acolyte:
+    id: sanguine_acolyte
+    name: "Sanguine Acolyte"
+    unit_type: human
+    role: healer
+    faction: "Sanguine & Spirit Order"
+    recruit_cost: 90
+    attack_range: 2
+    sprite: "res://assets/sprites/army/sanguine_acolyte.png"
+    lore: "Alchemical crimson apothecaries who mend fallen squadmates and curse encroaching horrors."
+    base_stats:
+      max_hp: 70
+      atk: 14
+      def: 5
+      speed: 105
+      crit_chance: 0.12
+      dodge_chance: 0.08
+    ability:
+      id: crimson_mending
+      name: "Crimson Mending"
+      cooldown: 2
+      description: "Restores 22 HP to the most wounded ally (or hero) within range."
+      effects:
+        - opcode: heal
+          amount: 22
+          target: self
+
+  fog_assassin:
+    id: fog_assassin
+    name: "Fog Assassin"
+    unit_type: human
+    role: assassin
+    faction: "Shadow & Arcane Syndicate"
+    recruit_cost: 100
+    attack_range: 1
+    sprite: "res://assets/sprites/army/fog_assassin.png"
+    lore: "Veiled cutthroats stepping out of grey mist with high evasion and lacerating silver blades."
+    base_stats:
+      max_hp: 68
+      atk: 23
+      def: 4
+      speed: 125
+      crit_chance: 0.28
+      dodge_chance: 0.20
+    ability:
+      id: phantom_laceration
+      name: "Phantom Laceration"
+      cooldown: 2
+      description: "High-precision ambush leaving targets Bleeding."
+      effects:
+        - opcode: damage
+          amount: 14
+          scale_atk: 1.2
+          damage_type: PHYSICAL
+        - opcode: apply_status
+          status: BLEEDING
+          duration: 2
+          potency: 6
+          target: target
+
+  runic_arcanist:
+    id: runic_arcanist
+    name: "Runic Arcanist"
+    unit_type: human
+    role: caster
+    faction: "Shadow & Arcane Syndicate"
+    recruit_cost: 115
+    attack_range: 3
+    sprite: "res://assets/sprites/army/runic_arcanist.png"
+    lore: "Scholar-mystics chanting First Epoch syllables that bypass physical stone armor."
+    base_stats:
+      max_hp: 62
+      atk: 24
+      def: 3
+      speed: 108
+      crit_chance: 0.18
+      dodge_chance: 0.08
+    ability:
+      id: abyssal_bolt
+      name: "Abyssal Mind Bolt"
+      cooldown: 2
+      description: "Armor-piercing Mind volley that fractures enemy resolve."
+      effects:
+        - opcode: damage
+          amount: 16
+          scale_atk: 1.1
+          damage_type: MIND
+          bypass_armor: true
+        - opcode: apply_status
+          status: ARMOR_SUNDER
+          duration: 2
+          potency: 5
+          target: target
+
+  iron_templar:
+    id: iron_templar
+    name: "Iron Templar"
+    unit_type: human
+    role: elite
+    faction: "Church Nighthawks"
+    recruit_cost: 140
+    attack_range: 1
+    sprite: "res://assets/sprites/army/iron_templar.png"
+    lore: "Heavy cathedral halberdiers sworn to shatter elite gargoyles and dungeon cores alike."
+    base_stats:
+      max_hp: 120
+      atk: 25
+      def: 10
+      speed: 98
+      crit_chance: 0.18
+      dodge_chance: 0.06
+    ability:
+      id: purifying_cleave
+      name: "Purifying Halberd Cleave"
+      cooldown: 2
+      description: "Devastating Fire-imbued halberd sweep that heals on strike."
+      effects:
+        - opcode: lifesteal
+          amount: 16
+          scale_atk: 1.25
+          ratio: 0.25
+          damage_type: FIRE
+
+  steam_bombardier:
+    id: steam_bombardier
+    name: "Steam Bombardier"
+    unit_type: human
+    role: siege
+    faction: "Steam & Machinery Guild"
+    recruit_cost: 125
+    attack_range: 3
+    sprite: "res://assets/sprites/army/steam_bombardier.png"
+    lore: "Brass-armored grenadier carrying a pressurized mortar cannon that blasts enemy clusters."
+    base_stats:
+      max_hp: 82
+      atk: 26
+      def: 6
+      speed: 94
+      crit_chance: 0.16
+      dodge_chance: 0.05
+    ability:
+      id: mortar_barrage
+      name: "Sulfur Mortar Shell"
+      cooldown: 2
+      description: "Fires explosive steam shells bursting into fiery AOE shockwaves."
+      effects:
+        - opcode: damage
+          amount: 18
+          scale_atk: 1.20
+          damage_type: FIRE
+
+  spirit_medium:
+    id: spirit_medium
+    name: "Spirit Medium"
+    unit_type: human
+    role: summoner
+    faction: "Sanguine & Spirit Order"
+    recruit_cost: 130
+    attack_range: 3
+    sprite: "res://assets/sprites/army/spirit_medium.png"
+    lore: "Victorian medium ringing a silver bell to unleash cyan spirit wisps and soothe wounded allies."
+    base_stats:
+      max_hp: 68
+      atk: 21
+      def: 4
+      speed: 112
+      crit_chance: 0.20
+      dodge_chance: 0.12
+    ability:
+      id: spectral_wisps
+      name: "Underworld Wisp Chorus"
+      cooldown: 2
+      description: "Releases spirit wisps piercing armor while restoring nearby ally vitality."
+      effects:
+        - opcode: lifesteal
+          amount: 15
+          scale_atk: 1.10
+          ratio: 0.30
+          damage_type: MIND
+          bypass_armor: true
+
+  ally_clockwork_hound:
+    id: ally_clockwork_hound
+    name: "Clockwork Warhound"
+    unit_type: monster
+    role: assassin
+    faction: "Bound Castle Monsters"
+    recruit_cost: 65
+    attack_range: 1
+    sprite: "res://assets/sprites/army/ally_clockwork_hound.png"
+    lore: "Runically tamed furnace hound whose riveted jaws tear through castle defenders."
+    base_stats:
+      max_hp: 72
+      atk: 20
+      def: 4
+      speed: 122
+      crit_chance: 0.18
+      dodge_chance: 0.12
+    ability:
+      id: serrated_pounce
+      name: "Serrated Pounce"
+      cooldown: 2
+      description: "Leaps at foes with brass fangs inflicting sustained Bleeding."
+      effects:
+        - opcode: damage
+          amount: 13
+          scale_atk: 1.15
+          damage_type: PHYSICAL
+        - opcode: apply_status
+          status: BLEEDING
+          duration: 2
+          potency: 5
+          target: target
+
+  ally_cathedral_gargoyle:
+    id: ally_cathedral_gargoyle
+    name: "Obsidian Gargoyle"
+    unit_type: monster
+    role: tank
+    faction: "Bound Castle Monsters"
+    recruit_cost: 95
+    attack_range: 1
+    sprite: "res://assets/sprites/army/ally_cathedral_gargoyle.png"
+    lore: "Towering castle sentinel carved from dark basalt, shackled to your royal throne crest."
+    base_stats:
+      max_hp: 118
+      atk: 17
+      def: 11
+      speed: 88
+      crit_chance: 0.10
+      dodge_chance: 0.04
+    ability:
+      id: stone_slam
+      name: "Basalt Siege Slam"
+      cooldown: 3
+      description: "Crushes enemy defenders with heavy stone fists and stuns them."
+      effects:
+        - opcode: damage
+          amount: 14
+          scale_atk: 1.15
+          damage_type: PHYSICAL
+        - opcode: apply_status
+          status: STUNNED
+          duration: 1
+          potency: 1
+          target: target
+
+  ally_mirror_marionette:
+    id: ally_mirror_marionette
+    name: "Porcelain Marionette"
+    unit_type: monster
+    role: assassin
+    faction: "Bound Castle Monsters"
+    recruit_cost: 105
+    attack_range: 1
+    sprite: "res://assets/sprites/army/ally_mirror_marionette.png"
+    lore: "Spectral porcelain construct bound to silver spirit threads in your vanguard."
+    base_stats:
+      max_hp: 76
+      atk: 23
+      def: 4
+      speed: 118
+      crit_chance: 0.26
+      dodge_chance: 0.20
+    ability:
+      id: shear_waltz
+      name: "Silver Thread Waltz"
+      cooldown: 2
+      description: "Whirling shear strike dealing high Occult damage."
+      effects:
+        - opcode: damage
+          amount: 15
+          scale_atk: 1.20
+          damage_type: OCCULT
+
+  ally_plague_apothecary:
+    id: ally_plague_apothecary
+    name: "Blight Apothecary"
+    unit_type: monster
+    role: caster
+    faction: "Bound Castle Monsters"
+    recruit_cost: 110
+    attack_range: 2
+    sprite: "res://assets/sprites/army/ally_plague_apothecary.png"
+    lore: "Bound alchemical monstrosity flinging corrosive crimson vials from mid-range."
+    base_stats:
+      max_hp: 84
+      atk: 21
+      def: 5
+      speed: 104
+      crit_chance: 0.15
+      dodge_chance: 0.08
+    ability:
+      id: blight_flask
+      name: "Blight Tincture Volley"
+      cooldown: 2
+      description: "Shatters venom vials dealing Occult damage and Poisoning enemies."
+      effects:
+        - opcode: damage
+          amount: 14
+          scale_atk: 1.10
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: POISONED
+          duration: 3
+          potency: 5
+          target: target
+
+  ally_whispering_stalker:
+    id: ally_whispering_stalker
+    name: "Whispering Stalker"
+    unit_type: monster
+    role: summoner
+    faction: "Bound Castle Monsters"
+    recruit_cost: 115
+    attack_range: 2
+    sprite: "res://assets/sprites/army/ally_whispering_stalker.png"
+    lore: "Cloaked abyssal shadow bound into service to screech sanity-shattering whispers."
+    base_stats:
+      max_hp: 78
+      atk: 24
+      def: 4
+      speed: 114
+      crit_chance: 0.20
+      dodge_chance: 0.14
+    ability:
+      id: abyssal_shriek
+      name: "Abyssal Spirit Shriek"
+      cooldown: 2
+      description: "Armor-piercing Mind shriek that Curses rival guardians."
+      effects:
+        - opcode: damage
+          amount: 16
+          scale_atk: 1.10
+          damage_type: MIND
+          bypass_armor: true
+        - opcode: apply_status
+          status: CURSED
+          duration: 2
+          potency: 5
+          target: target
+
+  ally_crimson_abomination:
+    id: ally_crimson_abomination
+    name: "Crimson Abomination"
+    unit_type: monster
+    role: elite
+    faction: "Bound Castle Monsters"
+    recruit_cost: 145
+    attack_range: 1
+    sprite: "res://assets/sprites/army/ally_crimson_abomination.png"
+    lore: "Brutal blood-forged castle juggernaut ripping through fortified throne chambers."
+    base_stats:
+      max_hp: 132
+      atk: 26
+      def: 9
+      speed: 94
+      crit_chance: 0.18
+      dodge_chance: 0.05
+    ability:
+      id: crimson_rend
+      name: "Bloodfiend Rend"
+      cooldown: 2
+      description: "Lifestealing crimson claw cleave that sustains the abomination in battle."
+      effects:
+        - opcode: lifesteal
+          amount: 18
+          scale_atk: 1.25
+          ratio: 0.30
+          damage_type: OCCULT

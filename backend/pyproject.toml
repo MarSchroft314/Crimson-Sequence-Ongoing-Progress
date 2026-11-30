@@ -1,0 +1,12 @@
+[project]
+name = "crimson-sequence-backend"
+version = "0.1.0"
+description = "Server-authoritative PvP Occult Dungeon Master conquest backend"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]

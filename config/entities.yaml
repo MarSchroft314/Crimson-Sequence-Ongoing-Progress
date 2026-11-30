@@ -1,0 +1,765 @@
+version: "2.0"
+placement_rules:
+  grid_width: 10
+  grid_height: 10
+  max_traps: 6
+  max_guardians: 8
+  max_guardian_cost: 16
+  max_artifacts: 3
+  core_base_hp: 75
+  core_hp_per_sequence_tier: 20
+  core_base_def: 2
+  core_def_per_sequence_tier: 2
+
+guardians:
+  clockwork_hound:
+    id: clockwork_hound
+    name: "Clockwork Hound"
+    category: "monster"
+    tier: "minion"
+    archetype: "Fast Construct"
+    placement_cost: 1
+    attack_range: 1
+    sigil: "hound"
+    sprite: "res://assets/sprites/monsters/clockwork_hound.png"
+    lore: "A brass-and-sinew pursuit automaton whose furnace jaw snaps at intruders."
+    base_stats:
+      max_hp: 52
+      atk: 13
+      def: 2
+      speed: 120
+      crit_chance: 0.12
+    passives: []
+    abilities:
+      - id: serrated_lunge
+        name: "Serrated Lunge"
+        cooldown: 3
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 6
+            scale_atk: 1.15
+            damage_type: PHYSICAL
+          - opcode: apply_status
+            status: BLEEDING
+            duration: 2
+            potency: 4
+            target: target
+
+  ashen_thrall:
+    id: ashen_thrall
+    name: "Ashen Thrall"
+    category: "monster"
+    tier: "minion"
+    archetype: "Bruiser"
+    placement_cost: 1
+    attack_range: 1
+    sigil: "thrall"
+    sprite: "res://assets/sprites/monsters/ashen_thrall.png"
+    lore: "A former tomb raider bound in funeral ash, swinging a corroded iron censer."
+    base_stats:
+      max_hp: 65
+      atk: 14
+      def: 4
+      speed: 95
+      crit_chance: 0.08
+    passives: []
+    abilities:
+      - id: ash_slam
+        name: "Ashen Slam"
+        cooldown: 3
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 8
+            scale_atk: 1.15
+            damage_type: PHYSICAL
+
+  wraith_acolyte:
+    id: wraith_acolyte
+    name: "Wraith Acolyte"
+    category: "monster"
+    tier: "standard"
+    archetype: "Occult Caster"
+    placement_cost: 2
+    attack_range: 2
+    sigil: "wraith"
+    sprite: "res://assets/sprites/monsters/wraith_acolyte.png"
+    lore: "Spectral parishioner chanting inverted hymns that chill blood and sap vitality."
+    base_stats:
+      max_hp: 78
+      atk: 18
+      def: 3
+      speed: 105
+      crit_chance: 0.14
+    passives: []
+    abilities:
+      - id: frost_psalm
+        name: "Frost Psalm"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: lifesteal
+            amount: 10
+            scale_atk: 1.05
+            ratio: 0.25
+            damage_type: OCCULT
+          - opcode: apply_status
+            status: CURSED
+            duration: 2
+            potency: 4
+            target: target
+
+  mirror_marionette:
+    id: mirror_marionette
+    name: "Mirror Marionette"
+    category: "monster"
+    tier: "standard"
+    archetype: "Illusion Striker"
+    placement_cost: 2
+    attack_range: 1
+    sigil: "marionette"
+    sprite: "res://assets/sprites/monsters/mirror_marionette.png"
+    lore: "Porcelain doll suspended on invisible spirit threads, flashing silvered shears."
+    base_stats:
+      max_hp: 82
+      atk: 20
+      def: 4
+      speed: 115
+      crit_chance: 0.22
+    passives:
+      - id: porcelain_glint
+        name: "Porcelain Glint"
+        effects:
+          - opcode: stat_mod
+            stat: dodge_chance
+            kind: flat
+            value: 0.10
+    abilities:
+      - id: shear_pirouette
+        name: "Shear Pirouette"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 12
+            scale_atk: 1.20
+            damage_type: OCCULT
+
+  bone_astrolabe:
+    id: bone_astrolabe
+    name: "Bone Astrolabe"
+    category: "monster"
+    tier: "standard"
+    archetype: "Ranged Psychic Turret"
+    placement_cost: 2
+    attack_range: 3
+    sigil: "astrolabe"
+    sprite: "res://assets/sprites/monsters/bone_astrolabe.png"
+    lore: "Spinning ossuary rings calibrated to fire piercing Mind rays down straight corridors."
+    base_stats:
+      max_hp: 74
+      atk: 19
+      def: 5
+      speed: 100
+      crit_chance: 0.16
+    passives: []
+    abilities:
+      - id: astral_beam
+        name: "Astral Mind Beam"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 14
+            scale_atk: 1.05
+            damage_type: MIND
+            bypass_armor: true
+
+  cathedral_gargoyle:
+    id: cathedral_gargoyle
+    name: "Cathedral Gargoyle"
+    category: "monster"
+    tier: "elite"
+    archetype: "Armored Juggernaut"
+    placement_cost: 3
+    attack_range: 1
+    sigil: "gargoyle"
+    sprite: "res://assets/sprites/monsters/cathedral_gargoyle.png"
+    lore: "Carved obsidian sentinel animated by lingering cathedral prayers and iron wards."
+    base_stats:
+      max_hp: 128
+      atk: 22
+      def: 10
+      speed: 85
+      crit_chance: 0.10
+    passives:
+      - id: stone_carapace
+        name: "Stone Carapace"
+        effects:
+          - opcode: stat_mod
+            stat: def
+            kind: flat
+            value: 2
+    abilities:
+      - id: seismic_crush
+        name: "Seismic Crush"
+        cooldown: 3
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 14
+            scale_atk: 1.20
+            damage_type: PHYSICAL
+          - opcode: apply_status
+            status: STUNNED
+            duration: 1
+            potency: 1
+            target: target
+
+  plague_apothecary:
+    id: plague_apothecary
+    name: "Plague Apothecary"
+    category: "monster"
+    tier: "elite"
+    archetype: "Alchemical DoT"
+    placement_cost: 3
+    attack_range: 2
+    sigil: "apothecary"
+    sprite: "res://assets/sprites/monsters/plague_apothecary.png"
+    lore: "Beaked alchemist hurling volatile crimson tinctures that corrode lungs and steel."
+    base_stats:
+      max_hp: 105
+      atk: 21
+      def: 6
+      speed: 105
+      crit_chance: 0.15
+    passives: []
+    abilities:
+      - id: miasma_flask
+        name: "Miasma Flask"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 10
+            scale_atk: 1.00
+            damage_type: OCCULT
+          - opcode: apply_status
+            status: POISONED
+            duration: 3
+            potency: 6
+            target: target
+
+  whispering_stalker:
+    id: whispering_stalker
+    name: "Whispering Stalker"
+    category: "monster"
+    tier: "elite"
+    archetype: "Shadow Ambusher"
+    placement_cost: 3
+    attack_range: 1
+    sigil: "stalker"
+    sprite: "res://assets/sprites/monsters/whispering_stalker.png"
+    lore: "Cloaked spirit-world predator that flickers through fog and sunders ward armor."
+    base_stats:
+      max_hp: 96
+      atk: 25
+      def: 5
+      speed: 125
+      crit_chance: 0.24
+    passives:
+      - id: umbral_veil
+        name: "Umbral Veil"
+        effects:
+          - opcode: stat_mod
+            stat: dodge_chance
+            kind: flat
+            value: 0.12
+    abilities:
+      - id: shadow_eviscerate
+        name: "Shadow Eviscerate"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 15
+            scale_atk: 1.15
+            damage_type: OCCULT
+          - opcode: apply_status
+            status: ARMOR_SUNDER
+            duration: 2
+            potency: 5
+            target: target
+
+  corrupted_bishop:
+    id: corrupted_bishop
+    name: "Corrupted Bishop"
+    category: "monster"
+    tier: "boss"
+    archetype: "Mind & Curse"
+    placement_cost: 4
+    attack_range: 2
+    sigil: "bishop"
+    sprite: "res://assets/sprites/monsters/corrupted_bishop.png"
+    lore: "Fallen prelate whose miter drips black ichor, chanting madness directly into intruder minds."
+    base_stats:
+      max_hp: 165
+      atk: 28
+      def: 9
+      speed: 100
+      crit_chance: 0.18
+    passives:
+      - id: heretical_liturgy
+        name: "Heretical Liturgy"
+        effects:
+          - opcode: stat_mod
+            stat: atk
+            kind: flat
+            value: 3
+    abilities:
+      - id: crimson_benediction
+        name: "Crimson Benediction"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 16
+            scale_atk: 1.15
+            damage_type: MIND
+            bypass_armor: true
+          - opcode: apply_status
+            status: SANITY_SHATTER
+            duration: 2
+            potency: 7
+            target: target
+          - opcode: heal
+            amount: 10
+            target: self
+
+  crimson_abomination:
+    id: crimson_abomination
+    name: "Crimson Abomination"
+    category: "monster"
+    tier: "boss"
+    archetype: "Abyssal Apex"
+    placement_cost: 5
+    attack_range: 1
+    sigil: "abomination"
+    sprite: "res://assets/sprites/monsters/crimson_abomination.png"
+    lore: "A towering fusion of flesh, brass chains, and unsealed Beyonder characteristics gone berserk."
+    base_stats:
+      max_hp: 210
+      atk: 34
+      def: 11
+      speed: 95
+      crit_chance: 0.20
+    passives: []
+    abilities:
+      - id: abyssal_rend
+        name: "Abyssal Rend"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: lifesteal
+            amount: 18
+            scale_atk: 1.25
+            ratio: 0.25
+            damage_type: CORRUPTION
+          - opcode: apply_status
+            status: BLEEDING
+            duration: 2
+            potency: 8
+            target: target
+
+  # TIER 2: POWERED HUMANS (ROGUE BEYONDERS)
+  pyre_duelist:
+    id: pyre_duelist
+    name: "Pyre Duelist"
+    category: "powered_human"
+    tier: "elite"
+    archetype: "Rogue Red Priest (Seq 7)"
+    placement_cost: 3
+    attack_range: 2
+    sigil: "duelist"
+    sprite: "res://assets/sprites/monsters/pyre_duelist.png"
+    lore: "Rogue aristocratic Beyonder in burnt crimson velvet conjuring a searing whip of living war-fire."
+    base_stats:
+      max_hp: 92
+      atk: 21
+      def: 5
+      speed: 115
+      crit_chance: 0.20
+    passives: []
+    abilities:
+      - id: cinder_whip_lash
+        name: "Cinder Whip Lash"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 14
+            scale_atk: 1.20
+            damage_type: FIRE
+          - opcode: apply_status
+            status: BLEEDING
+            duration: 2
+            potency: 6
+            target: target
+        vfx:
+          animation: cinder_cleave
+          primary_color: "#f97316"
+          secondary_color: "#ffffff"
+          accent_color: "#ef4444"
+          radius: 120.0
+          duration: 0.45
+
+  mirror_phantom:
+    id: mirror_phantom
+    name: "Mirror Phantom"
+    category: "powered_human"
+    tier: "elite"
+    archetype: "Rogue Demoness / Magician (Seq 7)"
+    placement_cost: 3
+    attack_range: 2
+    sigil: "phantom"
+    sprite: "res://assets/sprites/monsters/mirror_phantom.png"
+    lore: "Masked rogue assassin cloaked in violet mist surrounded by hovering silver mirror blades."
+    base_stats:
+      max_hp: 84
+      atk: 20
+      def: 4
+      speed: 125
+      crit_chance: 0.24
+      dodge_chance: 0.18
+    passives:
+      - id: mirror_evasion
+        name: "Mirror Veil"
+        effects:
+          - opcode: stat_mod
+            stat: dodge_chance
+            kind: flat
+            value: 0.10
+    abilities:
+      - id: shattered_blade_salvo
+        name: "Shattered Mirror Blades"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 14
+            scale_atk: 1.15
+            damage_type: OCCULT
+        vfx:
+          animation: mirror_shatter
+          primary_color: "#a78bfa"
+          secondary_color: "#ffffff"
+          accent_color: "#c084fc"
+          radius: 115.0
+          duration: 0.45
+
+  abyss_inquisitor:
+    id: abyss_inquisitor
+    name: "Abyss Inquisitor"
+    category: "powered_human"
+    tier: "elite"
+    archetype: "Rogue Spectator (Seq 7)"
+    placement_cost: 3
+    attack_range: 3
+    sigil: "inquisitor"
+    sprite: "res://assets/sprites/monsters/abyss_inquisitor.png"
+    lore: "Heretic cathedral priest surrounded by floating golden-purple Mind Eyes that pierce armor."
+    base_stats:
+      max_hp: 96
+      atk: 23
+      def: 5
+      speed: 108
+      crit_chance: 0.18
+    passives: []
+    abilities:
+      - id: psychic_tribunal_bolt
+        name: "Psychic Eye Condemnation"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 16
+            scale_atk: 1.10
+            damage_type: MIND
+            bypass_armor: true
+          - opcode: apply_status
+            status: SANITY_SHATTER
+            duration: 2
+            potency: 6
+            target: target
+        vfx:
+          animation: eldritch_eye_beam
+          primary_color: "#a855f7"
+          secondary_color: "#fef08a"
+          accent_color: "#ef4444"
+          radius: 120.0
+          duration: 0.45
+
+  corsair_gunner:
+    id: corsair_gunner
+    name: "Corsair Gunner"
+    category: "powered_human"
+    tier: "elite"
+    archetype: "Rogue Tyrant Mercenary (Seq 7)"
+    placement_cost: 3
+    attack_range: 3
+    sigil: "corsair"
+    sprite: "res://assets/sprites/monsters/corsair_gunner.png"
+    lore: "Tempest pirate Beyonder firing twin arcane flintlocks wreathed in crackling cyan lightning."
+    base_stats:
+      max_hp: 90
+      atk: 22
+      def: 5
+      speed: 118
+      crit_chance: 0.22
+    passives: []
+    abilities:
+      - id: storm_flintlock_volley
+        name: "Storm Flintlock Volley"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 16
+            scale_atk: 1.18
+            damage_type: OCCULT
+        vfx:
+          animation: lightning_tempest
+          primary_color: "#06b6d4"
+          secondary_color: "#ffffff"
+          accent_color: "#38bdf8"
+          radius: 120.0
+          duration: 0.45
+
+  # TIER 3: DEMIGOD DUNGEON OWNERS (SEQUENCE 4-3 BOSSES)
+  demigod_lord_vance:
+    id: demigod_lord_vance
+    name: "Lord Vance — Mirror Archon"
+    category: "demigod"
+    tier: "demigod"
+    archetype: "Demigod Owner · Bizarro Sorcerer"
+    placement_cost: 5
+    attack_range: 3
+    sigil: "vance"
+    sprite: "res://assets/sprites/monsters/demigod_lord_vance.png"
+    lore: "Sovereign owner of the Fogbound Cellar, ringed by six floating mirrors and spirit threads."
+    base_stats:
+      max_hp: 195
+      atk: 26
+      def: 8
+      speed: 118
+      crit_chance: 0.22
+    passives:
+      - id: mirror_halo_ward
+        name: "Mirror Archon Halo"
+        effects:
+          - opcode: stat_mod
+            stat: dodge_chance
+            kind: flat
+            value: 0.14
+    abilities:
+      - id: archon_mirror_eclipse
+        name: "Six-Mirror Phantasm"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 18
+            scale_atk: 1.25
+            damage_type: OCCULT
+          - opcode: apply_status
+            status: STUNNED
+            duration: 1
+            potency: 1
+            target: target
+        vfx:
+          animation: mirror_shatter
+          sheet: anime_mirror_abyss
+          primary_color: "#a78bfa"
+          secondary_color: "#ffffff"
+          accent_color: "#ef4444"
+          radius: 170.0
+          duration: 0.65
+
+  demigod_lady_elena:
+    id: demigod_lady_elena
+    name: "Lady Elena — Cinder Seraph"
+    category: "demigod"
+    tier: "demigod"
+    archetype: "Demigod Owner · Iron-Blooded Seraph"
+    placement_cost: 5
+    attack_range: 2
+    sigil: "elena"
+    sprite: "res://assets/sprites/monsters/demigod_lady_elena.png"
+    lore: "Armored Demigod of the Sanctum of Cinder wielding blazing flame wings and a colossal solar-flame greatsword."
+    base_stats:
+      max_hp: 230
+      atk: 31
+      def: 10
+      speed: 112
+      crit_chance: 0.22
+    passives:
+      - id: seraph_flame_wings
+        name: "Cinder Seraph Wings"
+        effects:
+          - opcode: stat_mod
+            stat: def
+            kind: flat
+            value: 3
+    abilities:
+      - id: seraph_wing_cataclysm
+        name: "Solar Flame Wing Nova"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: damage
+            amount: 20
+            scale_atk: 1.30
+            damage_type: FIRE
+          - opcode: apply_status
+            status: BLEEDING
+            duration: 2
+            potency: 8
+            target: target
+        vfx:
+          animation: cinder_cleave
+          sheet: anime_cinder_cleave
+          primary_color: "#f97316"
+          secondary_color: "#ffffff"
+          accent_color: "#ef4444"
+          radius: 185.0
+          duration: 0.68
+
+  demigod_archon_malakor:
+    id: demigod_archon_malakor
+    name: "Archon Malakor — Abyssal Sovereign"
+    category: "demigod"
+    tier: "demigod"
+    archetype: "Demigod Owner · Crimson Eye Sovereign"
+    placement_cost: 6
+    attack_range: 3
+    sigil: "malakor"
+    sprite: "res://assets/sprites/monsters/demigod_archon_malakor.png"
+    lore: "Crowned Abyssal Monarch flanked by void-gold tendrils and a towering crimson Third-Eye astral wheel."
+    base_stats:
+      max_hp: 275
+      atk: 35
+      def: 11
+      speed: 110
+      crit_chance: 0.25
+    passives:
+      - id: third_eye_sovereignty
+        name: "Third-Eye Sovereignty"
+        effects:
+          - opcode: stat_mod
+            stat: atk
+            kind: flat
+            value: 4
+    abilities:
+      - id: sovereign_third_eye_ruin
+        name: "Abyssal Third-Eye Ruin"
+        cooldown: 2
+        trigger: on_attack
+        effects:
+          - opcode: lifesteal
+            amount: 22
+            scale_atk: 1.35
+            ratio: 0.25
+            damage_type: MIND
+            bypass_armor: true
+          - opcode: apply_status
+            status: SANITY_SHATTER
+            duration: 2
+            potency: 9
+            target: target
+        vfx:
+          animation: eldritch_eye_beam
+          sheet: anime_mirror_abyss
+          primary_color: "#ef4444"
+          secondary_color: "#fef08a"
+          accent_color: "#ca8a04"
+          radius: 200.0
+          duration: 0.72
+
+traps:
+  runic_snare:
+    id: runic_snare
+    name: "Runic Snare"
+    sigil: "snare"
+    sprite: "res://assets/sprites/items/trap_runic_snare.png"
+    lore: "Etched silver circles bind intruding limbs in spectral chains."
+    effects:
+      - opcode: damage
+        amount: 12
+        damage_type: OCCULT
+      - opcode: apply_status
+        status: STUNNED
+        duration: 1
+        potency: 1
+        target: attacker
+
+  alchemical_miasma:
+    id: alchemical_miasma
+    name: "Alchemical Miasma"
+    sigil: "miasma"
+    sprite: "res://assets/sprites/items/trap_alchemical_miasma.png"
+    lore: "Pressurized floor vent releasing caustic emerald vapor."
+    effects:
+      - opcode: damage
+        amount: 10
+        damage_type: OCCULT
+      - opcode: apply_status
+        status: POISONED
+        duration: 3
+        potency: 6
+        target: attacker
+
+  mirror_sigil:
+    id: mirror_sigil
+    name: "Mirror Sigil"
+    sigil: "mirror_trap"
+    sprite: "res://assets/sprites/items/trap_mirror_sigil.png"
+    lore: "Concealed looking-glass rune shattering into psychic splinters."
+    effects:
+      - opcode: damage
+        amount: 14
+        damage_type: MIND
+        bypass_armor: true
+
+  whispering_glyph:
+    id: whispering_glyph
+    name: "Whispering Glyph"
+    sigil: "glyph"
+    sprite: "res://assets/sprites/items/trap_whispering_glyph.png"
+    lore: "Chalked Abyssal inscription that corrodes resolve and weakens ward armor."
+    effects:
+      - opcode: damage
+        amount: 12
+        damage_type: MIND
+        bypass_armor: true
+      - opcode: apply_status
+        status: ARMOR_SUNDER
+        duration: 3
+        potency: 5
+        target: attacker
+
+  guillotine_pendulum:
+    id: guillotine_pendulum
+    name: "Guillotine Pendulum"
+    sigil: "pendulum"
+    sprite: "res://assets/sprites/items/trap_guillotine_pendulum.png"
+    lore: "Clockwork crescent blade concealed in vaulted rafters."
+    effects:
+      - opcode: damage
+        amount: 24
+        damage_type: PHYSICAL
+      - opcode: apply_status
+        status: BLEEDING
+        duration: 2
+        potency: 6
+        target: attacker

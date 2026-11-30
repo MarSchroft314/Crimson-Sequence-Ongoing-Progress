@@ -1,0 +1,3909 @@
+version: "2.0"
+pathways:
+  veil_of_mirrors:
+    id: veil_of_mirrors
+    name: "Veil of Mirrors"
+    archetype: "Illusion & Control"
+    tarot_name: "The Fool"
+    tarot_numeral: "0"
+    group: "Illusion & Fate"
+    theme_color: "#a78bfa"
+    secondary_color: "#e2e8f0"
+    demigod_title: "Seq 4 · Bizarro Sorcerer"
+    sigil: "shattered_mirror"
+    default_hat: "top_hat"
+    default_coat: "crimson"
+    default_weapon: "silver_cane_sword"
+    summary: "Masters of mist, misdirection, and silvered phantasms who bend perception, disarm wards, and evade lethal strikes."
+    sequences:
+      9:
+        title: "Mirage Diviner"
+        characteristics_required: 0
+        lore: "Peers behind reality's reflection to anticipate ambushes before blades fall."
+        base_stats:
+          max_hp: 155
+          atk: 24
+          def: 7
+          speed: 110
+          crit_chance: 0.14
+          dodge_chance: 0.16
+          trap_resist: 0.25
+        passives:
+          - id: silver_foresight
+            name: "Silver Foresight"
+            description: "Innate danger sense raises dodge and trap evasion."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: fractured_glint
+            name: "Fractured Glint"
+            cooldown: 2
+            trigger: on_attack
+            description: "Strikes with mirrored light, inflicting Occult damage and shrouding the caster in a brief Dodge Veil."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.05
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: DODGE_VEIL
+                duration: 2
+                potency: 0.25
+                target: self
+            vfx:
+              animation: mirror_shatter
+              sheet: anime_mirror_abyss
+              primary_color: "#a78bfa"
+              secondary_color: "#f8fafc"
+              accent_color: "#c084fc"
+              radius: 145.0
+              duration: 0.55
+              shake: 0.40
+      8:
+        title: "Stage Trickster"
+        characteristics_required: 2
+        lore: "Treats every crypt corridor as a theatre of blades, blinding guardians with phantom doubles."
+        base_stats:
+          max_hp: 215
+          atk: 34
+          def: 11
+          speed: 120
+          crit_chance: 0.20
+          dodge_chance: 0.22
+          trap_resist: 0.35
+        passives:
+          - id: phantom_footwork
+            name: "Phantom Footwork"
+            description: "Slipping through shadow increases trap resistance and critical precision."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: curtain_of_mirrors
+            name: "Curtain of Mirrors"
+            cooldown: 2
+            trigger: on_attack
+            description: "Dazzles the target with shattered reflections, dealing Occult damage and stunning briefly."
+            effects:
+              - opcode: damage
+                amount: 20
+                scale_atk: 1.15
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: mirror_shatter
+              sheet: anime_mirror_abyss
+              primary_color: "#c084fc"
+              secondary_color: "#ffffff"
+              accent_color: "#38bdf8"
+              radius: 165.0
+              duration: 0.62
+              shake: 0.50
+      7:
+        title: "Puppeteer of Fog"
+        characteristics_required: 3
+        lore: "Weaves spirit threads through grey fog, seizing control of the battlefield tempo."
+        base_stats:
+          max_hp: 295
+          atk: 46
+          def: 15
+          speed: 130
+          crit_chance: 0.26
+          dodge_chance: 0.28
+          trap_resist: 0.45
+        passives:
+          - id: fog_sovereign
+            name: "Fog Sovereign"
+            description: "Manifested mist dampens incoming strikes and sharpens arcane blows."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 4
+        abilities:
+          - id: marionette_gambit
+            name: "Marionette Gambit"
+            cooldown: 2
+            trigger: on_attack
+            description: "Lashes spirit threads through the defender, shattering armor and siphoning vitality."
+            effects:
+              - opcode: lifesteal
+                amount: 26
+                scale_atk: 1.25
+                ratio: 0.35
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: mirror_shatter
+              sheet: anime_mirror_abyss
+              primary_color: "#a78bfa"
+              secondary_color: "#e2e8f0"
+              accent_color: "#ef4444"
+              radius: 185.0
+              duration: 0.68
+              shake: 0.58
+    ultimate_ability:
+      id: gray_fog_miracle
+      name: "Gray Fog Marionette Severance"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Shatters dimensional mirrors in a grand anime arc, cleaving foes with silver threads."
+      effects:
+        - opcode: lifesteal
+          amount: 40
+          scale_atk: 1.80
+          ratio: 0.35
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: mirror_shatter
+        sheet: anime_mirror_abyss
+        primary_color: "#a78bfa"
+        secondary_color: "#ffffff"
+        accent_color: "#f43f5e"
+        radius: 205.0
+        duration: 0.80
+        shake: 0.78
+
+  door_of_stars:
+    id: door_of_stars
+    name: "Door of Stars"
+    archetype: "Spatial & Astral"
+    tarot_name: "The Magician"
+    tarot_numeral: "I"
+    group: "Illusion & Fate"
+    theme_color: "#38bdf8"
+    secondary_color: "#c7d2fe"
+    demigod_title: "Seq 4 · Secrets Sorcerer"
+    sigil: "clockwork_key"
+    default_hat: "top_hat"
+    default_coat: "midnight"
+    default_weapon: "silver_cane_sword"
+    summary: "Wanderers of Keyhole and Starlight who bypass walls with spatial rifts, replicate magic, and blink cleanly past traps."
+    sequences:
+      9:
+        title: "Apprentice"
+        characteristics_required: 0
+        lore: "Opens locked crypt doors with a finger snap and senses structural ley-lines."
+        base_stats:
+          max_hp: 150
+          atk: 25
+          def: 6
+          speed: 118
+          crit_chance: 0.15
+          dodge_chance: 0.16
+          trap_resist: 0.30
+        passives:
+          - id: keyhole_step
+            name: "Keyhole Step"
+            description: "Spatial intuition heightens dodge and trap bypassing."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: azure_warp_slash
+            name: "Azure Warp Slash"
+            cooldown: 2
+            trigger: on_attack
+            description: "Tears open a spatial slit that blasts targets with starlight."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.05
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: DODGE_VEIL
+                duration: 2
+                potency: 0.20
+                target: self
+            vfx:
+              animation: astral_rift
+              sheet: anime_slash_silver
+              primary_color: "#38bdf8"
+              secondary_color: "#ffffff"
+              accent_color: "#818cf8"
+              radius: 150.0
+              duration: 0.56
+              shake: 0.42
+      8:
+        title: "Trickmaster"
+        characteristics_required: 2
+        lore: "Bends tumble locks, flashbang sigils, and frost embers into rapid tactical barrages."
+        base_stats:
+          max_hp: 210
+          atk: 35
+          def: 10
+          speed: 126
+          crit_chance: 0.21
+          dodge_chance: 0.22
+          trap_resist: 0.38
+        passives:
+          - id: stardust_sleight
+            name: "Stardust Sleight"
+            description: "Rapid spatial castings empower attack speed and precision."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: prismatic_flash
+            name: "Prismatic Flash"
+            cooldown: 2
+            trigger: on_attack
+            description: "Detonates a dazzling astral triad that blinds and burns enemies."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.15
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: astral_rift
+              sheet: anime_slash_silver
+              primary_color: "#60a5fa"
+              secondary_color: "#fef9c3"
+              accent_color: "#a78bfa"
+              radius: 168.0
+              duration: 0.62
+              shake: 0.50
+      7:
+        title: "Astrologer"
+        characteristics_required: 3
+        lore: "Reads celestial trajectories to strike enemy weaknesses across entire halls."
+        base_stats:
+          max_hp: 288
+          atk: 47
+          def: 14
+          speed: 134
+          crit_chance: 0.27
+          dodge_chance: 0.26
+          trap_resist: 0.48
+        passives:
+          - id: star_corridor
+            name: "Star Corridor"
+            description: "Astral alignment bolsters occult lethality."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: constellation_lance
+            name: "Constellation Lance"
+            cooldown: 2
+            trigger: on_attack
+            description: "Calls down focused starlight beams piercing ward armor."
+            effects:
+              - opcode: damage
+                amount: 28
+                scale_atk: 1.25
+                damage_type: OCCULT
+                bypass_armor: true
+            vfx:
+              animation: astral_rift
+              sheet: anime_slash_silver
+              primary_color: "#38bdf8"
+              secondary_color: "#ffffff"
+              accent_color: "#c084fc"
+              radius: 182.0
+              duration: 0.66
+              shake: 0.58
+    ultimate_ability:
+      id: gate_of_ten_thousand_stars
+      name: "Gate of Ten Thousand Stars"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Rips open an astral galaxy portal unleashing converging star-beams."
+      effects:
+        - opcode: damage
+          amount: 42
+          scale_atk: 1.85
+          damage_type: OCCULT
+          bypass_armor: true
+        - opcode: apply_status
+          status: ARMOR_SUNDER
+          duration: 3
+          potency: 8
+          target: target
+      vfx:
+        animation: astral_rift
+        sheet: anime_slash_silver
+        primary_color: "#38bdf8"
+        secondary_color: "#ffffff"
+        accent_color: "#a78bfa"
+        radius: 200.0
+        duration: 0.78
+        shake: 0.75
+
+  error_of_fate:
+    id: error_of_fate
+    name: "Error of Fate"
+    archetype: "Time & Theft"
+    tarot_name: "The Hermit of Theft"
+    tarot_numeral: "II"
+    group: "Illusion & Fate"
+    theme_color: "#eab308"
+    secondary_color: "#fef08a"
+    demigod_title: "Seq 4 · Parasite"
+    sigil: "clockwork_key"
+    default_hat: "top_hat"
+    default_coat: "obsidian"
+    default_weapon: "silver_cane_sword"
+    summary: "Clockwork thieves who wear destiny's crystal monocle to steal cooldowns, hijack traps, and distort local time."
+    sequences:
+      9:
+        title: "Marauder"
+        characteristics_required: 0
+        lore: "Plucks wards and Spirit Echoes faster than guards can blink."
+        base_stats:
+          max_hp: 152
+          atk: 25
+          def: 7
+          speed: 120
+          crit_chance: 0.16
+          dodge_chance: 0.16
+          trap_resist: 0.25
+        passives:
+          - id: deft_plunder
+            name: "Deft Plunder"
+            description: "Quickened hands sharpen critical strikes and trap disabling."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: stolen_moment
+            name: "Stolen Moment"
+            cooldown: 2
+            trigger: on_attack
+            description: "Snaps fingers to steal vitality and stun an adversary mid-swing."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.05
+                ratio: 0.25
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: clockwork_steal
+              sheet: ""
+              primary_color: "#eab308"
+              secondary_color: "#fef9c3"
+              accent_color: "#f59e0b"
+              radius: 150.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Swindler"
+        characteristics_required: 2
+        lore: "Weaves convincing loopholes into combat vows and enemy defenses."
+        base_stats:
+          max_hp: 212
+          atk: 35
+          def: 11
+          speed: 128
+          crit_chance: 0.22
+          dodge_chance: 0.22
+          trap_resist: 0.34
+        passives:
+          - id: gilded_loophole
+            name: "Gilded Loophole"
+            description: "Confounds incoming blows with deceptive footwork."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: defense_expropriation
+            name: "Defense Expropriation"
+            cooldown: 2
+            trigger: on_attack
+            description: "Transfers the foe's armor rating into sharp temporal blades."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.18
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: clockwork_steal
+              sheet: ""
+              primary_color: "#f59e0b"
+              secondary_color: "#ffffff"
+              accent_color: "#38bdf8"
+              radius: 168.0
+              duration: 0.62
+              shake: 0.52
+      7:
+        title: "Cryptologist"
+        characteristics_required: 3
+        lore: "Decodes ancient seals instantly, unraveling guardian wards with a tap of a monocle."
+        base_stats:
+          max_hp: 290
+          atk: 48
+          def: 15
+          speed: 136
+          crit_chance: 0.28
+          dodge_chance: 0.26
+          trap_resist: 0.46
+        passives:
+          - id: cipher_mastery
+            name: "Cipher Mastery"
+            description: "Exploits every defensive seam with lethal precision."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 5
+        abilities:
+          - id: chronos_glitch
+            name: "Chronos Glitch"
+            cooldown: 2
+            trigger: on_attack
+            description: "Glitches enemy reality to shatter armor and steal Spirit HP."
+            effects:
+              - opcode: lifesteal
+                amount: 27
+                scale_atk: 1.28
+                ratio: 0.35
+                damage_type: MIND
+                bypass_armor: true
+            vfx:
+              animation: clockwork_steal
+              sheet: ""
+              primary_color: "#eab308"
+              secondary_color: "#fef08a"
+              accent_color: "#ef4444"
+              radius: 185.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: bug_of_eternity
+      name: "Clockwork Fate Bug"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Stops the room's clock hands inside an antique monocle burst, draining every foe."
+      effects:
+        - opcode: lifesteal
+          amount: 42
+          scale_atk: 1.82
+          ratio: 0.40
+          damage_type: OCCULT
+          bypass_armor: true
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: clockwork_steal
+        sheet: ""
+        primary_color: "#eab308"
+        secondary_color: "#ffffff"
+        accent_color: "#f97316"
+        radius: 205.0
+        duration: 0.80
+        shake: 0.78
+
+  abyssal_whisper:
+    id: abyssal_whisper
+    name: "Abyssal Whisper"
+    archetype: "Mind & Madness"
+    tarot_name: "The Visionary"
+    tarot_numeral: "III"
+    group: "Mind & Light"
+    theme_color: "#d97706"
+    secondary_color: "#fde68a"
+    demigod_title: "Seq 4 · Manipulator"
+    sigil: "scarlet_eye"
+    default_hat: "top_hat"
+    default_coat: "obsidian"
+    default_weapon: "silver_cane_sword"
+    summary: "Scholars of forbidden murmurs who erode sanity, bypass physical armor with psychic terror, and weaponize madness."
+    sequences:
+      9:
+        title: "Ashen Listener"
+        characteristics_required: 0
+        lore: "Eavesdrops on the silent cosmos, trading fleshly sturdiness for piercing psychic whispers."
+        base_stats:
+          max_hp: 145
+          atk: 26
+          def: 6
+          speed: 105
+          crit_chance: 0.15
+          dodge_chance: 0.12
+          trap_resist: 0.15
+        passives:
+          - id: cold_clarity
+            name: "Cold Clarity"
+            description: "Detached mind resists mental fog and sharpens strikes."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 3
+        abilities:
+          - id: discordant_murmur
+            name: "Discordant Murmur"
+            cooldown: 2
+            trigger: on_attack
+            description: "Projects forbidden syllables that bypass armor and curse the foe."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.00
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: CURSED
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: eldritch_eye_beam
+              sheet: anime_mirror_abyss
+              primary_color: "#d97706"
+              secondary_color: "#fef08a"
+              accent_color: "#ef4444"
+              radius: 150.0
+              duration: 0.56
+              shake: 0.42
+      8:
+        title: "Dream Corrupter"
+        characteristics_required: 2
+        lore: "Infiltrates waking minds with waking nightmares, draining vitality while fracturing resolve."
+        base_stats:
+          max_hp: 205
+          atk: 37
+          def: 9
+          speed: 112
+          crit_chance: 0.20
+          dodge_chance: 0.15
+          trap_resist: 0.25
+        passives:
+          - id: nightmare_resonance
+            name: "Nightmare Resonance"
+            description: "Psychic echoes amplify critical force."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: psychic_abyss
+            name: "Psychic Abyss"
+            cooldown: 2
+            trigger: on_attack
+            description: "Rips into the guardian's psyche, ignoring armor and shattering sanity."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.15
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: SANITY_SHATTER
+                duration: 2
+                potency: 8
+                target: target
+            vfx:
+              animation: eldritch_eye_beam
+              sheet: anime_mirror_abyss
+              primary_color: "#f59e0b"
+              secondary_color: "#ffffff"
+              accent_color: "#b91c1c"
+              radius: 170.0
+              duration: 0.62
+              shake: 0.52
+      7:
+        title: "Herald of Delirium"
+        characteristics_required: 3
+        lore: "Conducts an eldritch symphony that turns the dungeon's own madness into armor-piercing devastation."
+        base_stats:
+          max_hp: 280
+          atk: 51
+          def: 13
+          speed: 120
+          crit_chance: 0.25
+          dodge_chance: 0.18
+          trap_resist: 0.35
+        passives:
+          - id: eldritch_vessel
+            name: "Eldritch Vessel"
+            description: "Channels ambient whispers into lethal arcane strikes."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.12
+        abilities:
+          - id: symphony_of_madness
+            name: "Symphony of Madness"
+            cooldown: 2
+            trigger: on_attack
+            description: "Unleashes an armor-piercing psychic chorus that drains life and stuns."
+            effects:
+              - opcode: lifesteal
+                amount: 28
+                scale_atk: 1.25
+                ratio: 0.30
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: eldritch_eye_beam
+              sheet: anime_mirror_abyss
+              primary_color: "#fbbf24"
+              secondary_color: "#ffffff"
+              accent_color: "#dc2626"
+              radius: 185.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: abyssal_dragon_gaze
+      name: "Eye of Mind Dragon"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Opens a colossal golden-crimson Mind Eye overhead, obliterating sanity in waves."
+      effects:
+        - opcode: lifesteal
+          amount: 44
+          scale_atk: 1.85
+          ratio: 0.30
+          damage_type: MIND
+          bypass_armor: true
+        - opcode: apply_status
+          status: SANITY_SHATTER
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: eldritch_eye_beam
+        sheet: anime_mirror_abyss
+        primary_color: "#f59e0b"
+        secondary_color: "#ffffff"
+        accent_color: "#ef4444"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.80
+
+  storm_sovereign:
+    id: storm_sovereign
+    name: "Storm Sovereign"
+    archetype: "Tempest Corsair"
+    tarot_name: "The Tyrant"
+    tarot_numeral: "IV"
+    group: "War & Storm"
+    theme_color: "#06b6d4"
+    secondary_color: "#bae6fd"
+    demigod_title: "Seq 4 · Cataclysmic Interrer"
+    sigil: "iron_chalice"
+    default_hat: "tricorne"
+    default_coat: "midnight"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Lords of squall, brine, and violet-blue lightning who shatter formations with thundering halberd sweeps."
+    sequences:
+      9:
+        title: "Sailor"
+        characteristics_required: 0
+        lore: "Sea-tempered balance and iron muscles carry heavy polearms through tempest spray."
+        base_stats:
+          max_hp: 170
+          atk: 26
+          def: 8
+          speed: 106
+          crit_chance: 0.14
+          dodge_chance: 0.10
+          trap_resist: 0.18
+        passives:
+          - id: tempest_scales
+            name: "Tempest Scales"
+            description: "Brine-hardened frame boosts durability."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 14
+        abilities:
+          - id: squall_cleave
+            name: "Squall Halberd Cleave"
+            cooldown: 2
+            trigger: on_attack
+            description: "Sweeps wind and lightning through nearby defenders."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.20
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: lightning_tempest
+              sheet: anime_slash_silver
+              primary_color: "#06b6d4"
+              secondary_color: "#ffffff"
+              accent_color: "#38bdf8"
+              radius: 155.0
+              duration: 0.56
+              shake: 0.45
+      8:
+        title: "Folk of Rage"
+        characteristics_required: 2
+        lore: "Turns battle-wrath into crackling electric arcs that chain across guards."
+        base_stats:
+          max_hp: 240
+          atk: 37
+          def: 12
+          speed: 112
+          crit_chance: 0.18
+          dodge_chance: 0.12
+          trap_resist: 0.24
+        passives:
+          - id: thunder_fury
+            name: "Thunder Fury"
+            description: "Adrenaline amplifies attack potency."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: thunderclap_surge
+            name: "Thunderclap Surge"
+            cooldown: 2
+            trigger: on_attack
+            description: "Calls down forked azure lightning that sunders armor."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.28
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: lightning_tempest
+              sheet: anime_slash_silver
+              primary_color: "#38bdf8"
+              secondary_color: "#ffffff"
+              accent_color: "#22d3ee"
+              radius: 175.0
+              duration: 0.62
+              shake: 0.55
+      7:
+        title: "Seafarer"
+        characteristics_required: 3
+        lore: "Commands tidal pressure and gale shields inside subterranean citadels."
+        base_stats:
+          max_hp: 325
+          atk: 49
+          def: 16
+          speed: 118
+          crit_chance: 0.23
+          dodge_chance: 0.15
+          trap_resist: 0.30
+        passives:
+          - id: hurricane_aura
+            name: "Hurricane Aura"
+            description: "Swirling gale armor deflects physical assaults."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 4
+        abilities:
+          - id: abyssal_maestrom
+            name: "Abyssal Maelstrom"
+            cooldown: 2
+            trigger: on_attack
+            description: "Crushes defenders beneath pressurized storm lightning."
+            effects:
+              - opcode: lifesteal
+                amount: 29
+                scale_atk: 1.35
+                ratio: 0.25
+                damage_type: OCCULT
+            vfx:
+              animation: lightning_tempest
+              sheet: anime_slash_silver
+              primary_color: "#0ea5e9"
+              secondary_color: "#ffffff"
+              accent_color: "#67e8f9"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.65
+    ultimate_ability:
+      id: calamity_lightning_judgement
+      name: "Cataclysmic Storm Judgement"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Summons a roaring cyan hurricane ringed by jagged thunderbolts."
+      effects:
+        - opcode: damage
+          amount: 46
+          scale_atk: 1.90
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: lightning_tempest
+        sheet: anime_slash_silver
+        primary_color: "#06b6d4"
+        secondary_color: "#ffffff"
+        accent_color: "#38bdf8"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.82
+
+  eternal_sun:
+    id: eternal_sun
+    name: "Eternal Sun"
+    archetype: "Radiant Purification"
+    tarot_name: "The Sun"
+    tarot_numeral: "V"
+    group: "Mind & Light"
+    theme_color: "#facc15"
+    secondary_color: "#fef9c3"
+    demigod_title: "Seq 4 · Unshadowed"
+    sigil: "crown"
+    default_hat: "crown"
+    default_coat: "crimson"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Templars of pure golden radiance who purge curses, heal allies, and incinerate corrupted abominations."
+    sequences:
+      9:
+        title: "Bard"
+        characteristics_required: 0
+        lore: "Sung hymns rally squad courage and kindle sacred flame."
+        base_stats:
+          max_hp: 162
+          atk: 24
+          def: 8
+          speed: 108
+          crit_chance: 0.14
+          dodge_chance: 0.11
+          trap_resist: 0.22
+        passives:
+          - id: dawn_anthem
+            name: "Dawn Anthem"
+            description: "Inspiring cadence fortifies health and conviction."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 12
+        abilities:
+          - id: solar_chord
+            name: "Golden Solar Chord"
+            cooldown: 2
+            trigger: on_attack
+            description: "Strikes with purifying dawnlight while mending light wounds."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.10
+                ratio: 0.30
+                damage_type: FIRE
+            vfx:
+              animation: solar_pillar
+              sheet: ""
+              primary_color: "#facc15"
+              secondary_color: "#ffffff"
+              accent_color: "#f97316"
+              radius: 155.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Light Suppliant"
+        characteristics_required: 2
+        lore: "Calls crisp pillars of unshadowed sunlight through stone cathedral roofs."
+        base_stats:
+          max_hp: 230
+          atk: 35
+          def: 12
+          speed: 114
+          crit_chance: 0.18
+          dodge_chance: 0.14
+          trap_resist: 0.30
+        passives:
+          - id: unshadowed_halo
+            name: "Unshadowed Halo"
+            description: "Solar nimbus bolsters armor against curses."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: purifying_sunburst
+            name: "Purifying Sunburst"
+            cooldown: 2
+            trigger: on_attack
+            description: "Drops a radiant column burning undead and stripping buffs."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.25
+                damage_type: FIRE
+              - opcode: cleanse
+                statuses: ["CURSED", "POISONED"]
+                target: self
+            vfx:
+              animation: solar_pillar
+              sheet: ""
+              primary_color: "#fde047"
+              secondary_color: "#ffffff"
+              accent_color: "#f59e0b"
+              radius: 172.0
+              duration: 0.64
+              shake: 0.50
+      7:
+        title: "Solar High Priest"
+        characteristics_required: 3
+        lore: "Bears a blazing crown halo that scorches shadow creatures to white ash."
+        base_stats:
+          max_hp: 315
+          atk: 48
+          def: 16
+          speed: 120
+          crit_chance: 0.24
+          dodge_chance: 0.16
+          trap_resist: 0.40
+        passives:
+          - id: sun_incarnate
+            name: "Sun Incarnate"
+            description: "Pure noon radiance magnifies holy strikes."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.12
+        abilities:
+          - id: judgment_of_dawn
+            name: "Noonlight Judgment"
+            cooldown: 2
+            trigger: on_attack
+            description: "Erupts golden solar beams across the battlefield."
+            effects:
+              - opcode: lifesteal
+                amount: 29
+                scale_atk: 1.35
+                ratio: 0.35
+                damage_type: FIRE
+            vfx:
+              animation: solar_pillar
+              sheet: ""
+              primary_color: "#facc15"
+              secondary_color: "#ffffff"
+              accent_color: "#ef4444"
+              radius: 188.0
+              duration: 0.68
+              shake: 0.58
+    ultimate_ability:
+      id: ocean_of_pure_sunlight
+      name: "Ocean of Unshadowed Light"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Descends a blinding anime sun-beam cathedral pillar that heals allies and scorches foes."
+      effects:
+        - opcode: lifesteal
+          amount: 42
+          scale_atk: 1.85
+          ratio: 0.40
+          damage_type: FIRE
+      vfx:
+        animation: solar_pillar
+        sheet: ""
+        primary_color: "#facc15"
+        secondary_color: "#ffffff"
+        accent_color: "#fb923c"
+        radius: 215.0
+        duration: 0.80
+        shake: 0.78
+
+  white_tower:
+    id: white_tower
+    name: "White Tower"
+    archetype: "Omniscience & Runes"
+    tarot_name: "The Hierophant"
+    tarot_numeral: "VI"
+    group: "Mind & Light"
+    theme_color: "#60a5fa"
+    secondary_color: "#e0f2fe"
+    demigod_title: "Seq 4 · Prophet"
+    sigil: "shattered_mirror"
+    default_hat: "top_hat"
+    default_coat: "midnight"
+    default_weapon: "nighthawk_revolver"
+    summary: "Analytical mages of deduction and spell-weaving who lock onto structural flaws with geometric precision beams."
+    sequences:
+      9:
+        title: "Reader"
+        characteristics_required: 0
+        lore: "Memorizes ancient runes at a glance and predicts guardian lunges."
+        base_stats:
+          max_hp: 150
+          atk: 25
+          def: 7
+          speed: 110
+          crit_chance: 0.17
+          dodge_chance: 0.14
+          trap_resist: 0.28
+        passives:
+          - id: lucid_recall
+            name: "Lucid Recall"
+            description: "Precision observation sharpens crit accuracy."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: structural_ray
+            name: "Structural Deduction"
+            cooldown: 2
+            trigger: on_attack
+            description: "Locks onto weak points with sapphire runic lasers."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.12
+                damage_type: MIND
+                bypass_armor: true
+            vfx:
+              animation: omniscient_runes
+              sheet: ""
+              primary_color: "#60a5fa"
+              secondary_color: "#ffffff"
+              accent_color: "#38bdf8"
+              radius: 150.0
+              duration: 0.56
+              shake: 0.40
+      8:
+        title: "Student of Ratiocination"
+        characteristics_required: 2
+        lore: "Breaks down complex enchantments into pure mathematical vectors."
+        base_stats:
+          max_hp: 208
+          atk: 36
+          def: 10
+          speed: 116
+          crit_chance: 0.23
+          dodge_chance: 0.18
+          trap_resist: 0.36
+        passives:
+          - id: deductive_ward
+            name: "Deductive Ward"
+            description: "Calculated parries add armor and dodge."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: runic_triangulation
+            name: "Runic Triangulation"
+            cooldown: 2
+            trigger: on_attack
+            description: "Converges three sapphire sigil arrays to fracture stone armor."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.22
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: omniscient_runes
+              sheet: ""
+              primary_color: "#3b82f6"
+              secondary_color: "#ffffff"
+              accent_color: "#93c5fd"
+              radius: 168.0
+              duration: 0.62
+              shake: 0.48
+      7:
+        title: "Detective"
+        characteristics_required: 3
+        lore: "Foresight tracks unseen ambushes and dissects demigod defenses."
+        base_stats:
+          max_hp: 286
+          atk: 49
+          def: 14
+          speed: 124
+          crit_chance: 0.29
+          dodge_chance: 0.22
+          trap_resist: 0.44
+        passives:
+          - id: omniscient_eye
+            name: "Omniscient Lens"
+            description: "Unerring focus elevates base attack power."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 5
+        abilities:
+          - id: axiom_obliteration
+            name: "Axiom Obliteration"
+            cooldown: 2
+            trigger: on_attack
+            description: "Executes an armor-piercing runic formula blast."
+            effects:
+              - opcode: damage
+                amount: 29
+                scale_atk: 1.32
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: omniscient_runes
+              sheet: ""
+              primary_color: "#60a5fa"
+              secondary_color: "#ffffff"
+              accent_color: "#a78bfa"
+              radius: 185.0
+              duration: 0.68
+              shake: 0.58
+    ultimate_ability:
+      id: tome_of_omniscience
+      name: "Tower of Pure Reason"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Deploys a rotating geometric cathedral halo that vaporizes every flaw inside its grid."
+      effects:
+        - opcode: damage
+          amount: 44
+          scale_atk: 1.88
+          damage_type: MIND
+          bypass_armor: true
+        - opcode: apply_status
+          status: ARMOR_SUNDER
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: omniscient_runes
+        sheet: ""
+        primary_color: "#60a5fa"
+        secondary_color: "#ffffff"
+        accent_color: "#fde047"
+        radius: 205.0
+        duration: 0.80
+        shake: 0.74
+
+  hanged_man:
+    id: hanged_man
+    name: "Hanged Man"
+    archetype: "Sacrifice & Shadow"
+    tarot_name: "The Hanged Man"
+    tarot_numeral: "VII"
+    group: "Death & Shadow"
+    theme_color: "#dc2626"
+    secondary_color: "#1e1b4b"
+    demigod_title: "Seq 4 · Black Knight"
+    sigil: "iron_chalice"
+    default_hat: "plague_hood"
+    default_coat: "obsidian"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Fanatics of shadow flesh and blood ritual who feast upon fallen foes' Beyonder powers."
+    sequences:
+      9:
+        title: "Secrets Suppliant"
+        characteristics_required: 0
+        lore: "Communes with crimson flesh shadows behind forbidden altars."
+        base_stats:
+          max_hp: 158
+          atk: 26
+          def: 7
+          speed: 106
+          crit_chance: 0.15
+          dodge_chance: 0.11
+          trap_resist: 0.16
+        passives:
+          - id: blood_devotion
+            name: "Blood Devotion"
+            description: "Frenzied prayer strengthens strikes."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 3
+        abilities:
+          - id: shadow_lash
+            name: "Flesh & Shadow Lash"
+            cooldown: 2
+            trigger: on_attack
+            description: "Whips dark crimson tentacles that drain life force."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.15
+                ratio: 0.35
+                damage_type: CORRUPTION
+            vfx:
+              animation: shadow_tendrils
+              sheet: anime_mirror_abyss
+              primary_color: "#dc2626"
+              secondary_color: "#fecaca"
+              accent_color: "#7f1d1d"
+              radius: 155.0
+              duration: 0.58
+              shake: 0.45
+      8:
+        title: "Listener"
+        characteristics_required: 2
+        lore: "Channels chaotic hymns that turn blood wounds into black armor."
+        base_stats:
+          max_hp: 222
+          atk: 37
+          def: 11
+          speed: 112
+          crit_chance: 0.20
+          dodge_chance: 0.13
+          trap_resist: 0.22
+        passives:
+          - id: chaotic_hymn
+            name: "Chaotic Hymn"
+            description: "Converts pain into relentless vitality."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 18
+        abilities:
+          - id: crimson_crucifixion
+            name: "Inverted Cross Spike"
+            cooldown: 2
+            trigger: on_attack
+            description: "Impales enemies on shadowy crosses, causing severe Bleeding."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.25
+                damage_type: CORRUPTION
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 3
+                potency: 8
+                target: target
+            vfx:
+              animation: shadow_tendrils
+              sheet: anime_mirror_abyss
+              primary_color: "#ef4444"
+              secondary_color: "#ffffff"
+              accent_color: "#581c87"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.55
+      7:
+        title: "Shadow Ascetic"
+        characteristics_required: 3
+        lore: "Splits living shadow apart to devour guardians wholesale."
+        base_stats:
+          max_hp: 305
+          atk: 50
+          def: 15
+          speed: 118
+          crit_chance: 0.25
+          dodge_chance: 0.16
+          trap_resist: 0.28
+        passives:
+          - id: umbra_flesh
+            name: "Shadow Flesh"
+            description: "Regenerative shadow weaves harden defense."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 4
+        abilities:
+          - id: grazing_devour
+            name: "Degenerate Grazing"
+            cooldown: 2
+            trigger: on_attack
+            description: "Devours enemy essence and curses survivors."
+            effects:
+              - opcode: lifesteal
+                amount: 30
+                scale_atk: 1.32
+                ratio: 0.40
+                damage_type: CORRUPTION
+              - opcode: apply_status
+                status: CURSED
+                duration: 2
+                potency: 8
+                target: target
+            vfx:
+              animation: shadow_tendrils
+              sheet: anime_mirror_abyss
+              primary_color: "#b91c1c"
+              secondary_color: "#fca5a5"
+              accent_color: "#1e1b4b"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.62
+    ultimate_ability:
+      id: abyssal_cross_awakening
+      name: "Black Knight Flesh Eclipse"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Erupts a storm of shadow-flesh tendrils around an inverted crimson halo."
+      effects:
+        - opcode: lifesteal
+          amount: 46
+          scale_atk: 1.88
+          ratio: 0.45
+          damage_type: CORRUPTION
+      vfx:
+        animation: shadow_tendrils
+        sheet: anime_mirror_abyss
+        primary_color: "#dc2626"
+        secondary_color: "#ffffff"
+        accent_color: "#7e22ce"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.80
+
+  darkness_evernight:
+    id: darkness_evernight
+    name: "Evernight Requiem"
+    archetype: "Concealment & Slumber"
+    tarot_name: "The Empress of Night"
+    tarot_numeral: "VIII"
+    group: "Death & Shadow"
+    theme_color: "#6366f1"
+    secondary_color: "#e0e7ff"
+    demigod_title: "Seq 4 · Nightwatcher"
+    sigil: "crimson_moon"
+    default_hat: "top_hat"
+    default_coat: "obsidian"
+    default_weapon: "nighthawk_revolver"
+    summary: "Chosen of the Crimson Moon and Starlight who lull enemies into eternal sleep inside concealed domains."
+    sequences:
+      9:
+        title: "Sleepless"
+        characteristics_required: 0
+        lore: "Midnight vigils grant sharp night-vision and tireless precision."
+        base_stats:
+          max_hp: 158
+          atk: 25
+          def: 8
+          speed: 114
+          crit_chance: 0.15
+          dodge_chance: 0.14
+          trap_resist: 0.22
+        passives:
+          - id: starlight_vigil
+            name: "Starlight Vigil"
+            description: "Nocturnal clarity boosts crit chance and dodge."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.05
+        abilities:
+          - id: nocturnal_crescent
+            name: "Midnight Crescent"
+            cooldown: 2
+            trigger: on_attack
+            description: "Carves a violet-silver crescent of soothing slumber."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.10
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: evernight_moon
+              sheet: anime_slash_silver
+              primary_color: "#6366f1"
+              secondary_color: "#e0e7ff"
+              accent_color: "#ef4444"
+              radius: 155.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Midnight Poet"
+        characteristics_required: 2
+        lore: "Recites quiet verses that rob guardians of the will to lift weapons."
+        base_stats:
+          max_hp: 220
+          atk: 35
+          def: 12
+          speed: 120
+          crit_chance: 0.20
+          dodge_chance: 0.19
+          trap_resist: 0.30
+        passives:
+          - id: lullaby_cadence
+            name: "Lullaby Cadence"
+            description: "Serene resolve dampens trauma and raises attack."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 4
+        abilities:
+          - id: poem_of_slumber
+            name: "Requiem Verse"
+            cooldown: 2
+            trigger: on_attack
+            description: "Weaves pacifying starlight rings that stun and bypass steel."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.20
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: evernight_moon
+              sheet: anime_slash_silver
+              primary_color: "#818cf8"
+              secondary_color: "#ffffff"
+              accent_color: "#f43f5e"
+              radius: 172.0
+              duration: 0.64
+              shake: 0.50
+      7:
+        title: "Nightmare"
+        characteristics_required: 3
+        lore: "Draws prey effortlessly into tranquil moonlit dreamscapes."
+        base_stats:
+          max_hp: 300
+          atk: 48
+          def: 15
+          speed: 126
+          crit_chance: 0.25
+          dodge_chance: 0.24
+          trap_resist: 0.38
+        passives:
+          - id: tranquil_domain
+            name: "Tranquil Concealment"
+            description: "Concealing mist increases dodge and armor."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: dream_severance
+            name: "Nightmare Severance"
+            cooldown: 2
+            trigger: on_attack
+            description: "Tears apart sleeping defenses while draining Spirit vitality."
+            effects:
+              - opcode: lifesteal
+                amount: 28
+                scale_atk: 1.28
+                ratio: 0.30
+                damage_type: MIND
+                bypass_armor: true
+            vfx:
+              animation: evernight_moon
+              sheet: anime_slash_silver
+              primary_color: "#6366f1"
+              secondary_color: "#ffffff"
+              accent_color: "#dc2626"
+              radius: 188.0
+              duration: 0.68
+              shake: 0.58
+    ultimate_ability:
+      id: scarlet_moon_concealment
+      name: "Lady of Crimson Tranquility"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Blankets the chamber in night stars and sweeps a colossal crimson-rimmed moon arc."
+      effects:
+        - opcode: lifesteal
+          amount: 42
+          scale_atk: 1.85
+          ratio: 0.35
+          damage_type: MIND
+          bypass_armor: true
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: evernight_moon
+        sheet: anime_slash_silver
+        primary_color: "#6366f1"
+        secondary_color: "#ffffff"
+        accent_color: "#ef4444"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.76
+
+  pale_death:
+    id: pale_death
+    name: "Pale Death"
+    archetype: "Underworld & Spirits"
+    tarot_name: "The Moonless Ferryman"
+    tarot_numeral: "IX"
+    group: "Death & Shadow"
+    theme_color: "#14b8a6"
+    secondary_color: "#ccfbf1"
+    demigod_title: "Seq 4 · Undying"
+    sigil: "ashen_crow"
+    default_hat: "plague_hood"
+    default_coat: "emerald"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Lords of the Pale Underworld who reap spiritual bodies with spectral scythes and command spectral wisps."
+    sequences:
+      9:
+        title: "Corpse Collector"
+        characteristics_required: 0
+        lore: "Handles cold tomb ash with immunity to death chill."
+        base_stats:
+          max_hp: 160
+          atk: 25
+          def: 8
+          speed: 105
+          crit_chance: 0.14
+          dodge_chance: 0.12
+          trap_resist: 0.24
+        passives:
+          - id: pale_shroud
+            name: "Pale Shroud"
+            description: "Underworld chill raises durability and trap resist."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 2
+        abilities:
+          - id: lantern_reap
+            name: "Soul-Lantern Scythe"
+            cooldown: 2
+            trigger: on_attack
+            description: "Cleaves with a spectral teal crescent that siphons life."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.10
+                ratio: 0.35
+                damage_type: OCCULT
+            vfx:
+              animation: soul_scythe
+              sheet: ""
+              primary_color: "#14b8a6"
+              secondary_color: "#ccfbf1"
+              accent_color: "#34d399"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.44
+      8:
+        title: "Gravedigger"
+        characteristics_required: 2
+        lore: "Reads departing spirits and shackles roaming dungeon abominations."
+        base_stats:
+          max_hp: 226
+          atk: 36
+          def: 12
+          speed: 112
+          crit_chance: 0.19
+          dodge_chance: 0.15
+          trap_resist: 0.32
+        passives:
+          - id: grave_cold
+            name: "Underworld Cold"
+            description: "Chill essence augments occult striking power."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 4
+        abilities:
+          - id: spectral_tether
+            name: "Underworld Shackles"
+            cooldown: 2
+            trigger: on_attack
+            description: "Locks guardians in jade chains and drains vitality."
+            effects:
+              - opcode: lifesteal
+                amount: 21
+                scale_atk: 1.22
+                ratio: 0.35
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: CURSED
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: soul_scythe
+              sheet: ""
+              primary_color: "#2dd4bf"
+              secondary_color: "#ffffff"
+              accent_color: "#10b981"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.54
+      7:
+        title: "Spirit Medium"
+        characteristics_required: 3
+        lore: "Channels azure underworld plumage to strike living souls directly."
+        base_stats:
+          max_hp: 310
+          atk: 49
+          def: 16
+          speed: 118
+          crit_chance: 0.24
+          dodge_chance: 0.18
+          trap_resist: 0.40
+        passives:
+          - id: undying_bone
+            name: "Undying Marrow"
+            description: "Immortal spirit spark fortifies max health."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 25
+        abilities:
+          - id: azik_feathered_reap
+            name: "Ferryman's Twin Scythe"
+            cooldown: 2
+            trigger: on_attack
+            description: "Rends enemy spirits with double spectral scythe arcs."
+            effects:
+              - opcode: lifesteal
+                amount: 29
+                scale_atk: 1.32
+                ratio: 0.40
+                damage_type: MIND
+                bypass_armor: true
+            vfx:
+              animation: soul_scythe
+              sheet: ""
+              primary_color: "#14b8a6"
+              secondary_color: "#ffffff"
+              accent_color: "#38bdf8"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: gate_of_the_underworld
+      name: "Bronzed Gate of Pale Death"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Reaps across the chamber in twin turquoise scythe smears swirling with ghostly wisps."
+      effects:
+        - opcode: lifesteal
+          amount: 44
+          scale_atk: 1.88
+          ratio: 0.45
+          damage_type: OCCULT
+          bypass_armor: true
+      vfx:
+        animation: soul_scythe
+        sheet: ""
+        primary_color: "#14b8a6"
+        secondary_color: "#ffffff"
+        accent_color: "#10b981"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.78
+
+  twilight_giant:
+    id: twilight_giant
+    name: "Twilight Giant"
+    archetype: "Guardian Paladin"
+    tarot_name: "Strength"
+    tarot_numeral: "X"
+    group: "War & Storm"
+    theme_color: "#f97316"
+    secondary_color: "#fed7aa"
+    demigod_title: "Seq 4 · Demon Hunter"
+    sigil: "iron_chalice"
+    default_hat: "crown"
+    default_coat: "crimson"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Titans of dusk light and silver plate who shatter dungeon armor under colossal dawn-flame greataxes."
+    sequences:
+      9:
+        title: "Warrior"
+        characteristics_required: 0
+        lore: "Masters of close-quarters combat forged for relentless siege durability."
+        base_stats:
+          max_hp: 185
+          atk: 25
+          def: 10
+          speed: 100
+          crit_chance: 0.12
+          dodge_chance: 0.08
+          trap_resist: 0.18
+        passives:
+          - id: silver_plate_rigor
+            name: "Knight's Frame"
+            description: "Heavy martial discipline grants thick armor."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: dusk_breaker
+            name: "Twilight Breaker"
+            cooldown: 2
+            trigger: on_attack
+            description: "Delivers a colossal dusk sword sweep cracking armor."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.25
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: dawn_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#f97316"
+              secondary_color: "#fef3c7"
+              accent_color: "#ea580c"
+              radius: 162.0
+              duration: 0.58
+              shake: 0.50
+      8:
+        title: "Pugilist"
+        characteristics_required: 2
+        lore: "Strikes with explosive kinetic waves capable of staggering stone gargoyles."
+        base_stats:
+          max_hp: 255
+          atk: 36
+          def: 14
+          speed: 106
+          crit_chance: 0.16
+          dodge_chance: 0.10
+          trap_resist: 0.24
+        passives:
+          - id: titan_sinew
+            name: "Titan Sinew"
+            description: "Unstoppable force raises attack potency."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: hurricane_of_dusk
+            name: "Hurricane of Dusk"
+            cooldown: 2
+            trigger: on_attack
+            description: "Twin sunset sword waves scatter enemy formation."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.32
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: dawn_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#fb923c"
+              secondary_color: "#ffffff"
+              accent_color: "#ef4444"
+              radius: 178.0
+              duration: 0.64
+              shake: 0.60
+      7:
+        title: "Weapon Master"
+        characteristics_required: 3
+        lore: "Projects gleaming silver-amber light walls and unstoppable halberd arcs."
+        base_stats:
+          max_hp: 355
+          atk: 50
+          def: 19
+          speed: 112
+          crit_chance: 0.21
+          dodge_chance: 0.12
+          trap_resist: 0.30
+        passives:
+          - id: fortress_of_dawn
+            name: "Fortress of Dawn"
+            description: "Twilight armor bolsters max HP and guard."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 30
+        abilities:
+          - id: light_of_dawn_slash
+            name: "Sword of Dawn"
+            cooldown: 2
+            trigger: on_attack
+            description: "Erupts a radiant twilight hurricane cleaving everything ahead."
+            effects:
+              - opcode: damage
+                amount: 32
+                scale_atk: 1.42
+                damage_type: FIRE
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 9
+                target: target
+            vfx:
+              animation: dawn_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#f97316"
+              secondary_color: "#ffffff"
+              accent_color: "#fde047"
+              radius: 195.0
+              duration: 0.70
+              shake: 0.68
+    ultimate_ability:
+      id: twilight_storm_annihilation
+      name: "Twilight Giant's Storm Cleave"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Sweeps twin blinding dawn hurricanes across the entire arena."
+      effects:
+        - opcode: damage
+          amount: 48
+          scale_atk: 1.92
+          damage_type: FIRE
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: dawn_cleave
+        sheet: anime_cinder_cleave
+        primary_color: "#f97316"
+        secondary_color: "#ffffff"
+        accent_color: "#fbbf24"
+        radius: 215.0
+        duration: 0.80
+        shake: 0.82
+
+  crimson_vanguard:
+    id: crimson_vanguard
+    name: "Crimson Vanguard"
+    archetype: "Direct Assault"
+    tarot_name: "The Red Priest"
+    tarot_numeral: "XI"
+    group: "War & Storm"
+    theme_color: "#ef4444"
+    secondary_color: "#fed7aa"
+    demigod_title: "Seq 4 · Iron-Blooded Knight"
+    sigil: "iron_chalice"
+    default_hat: "top_hat"
+    default_coat: "crimson"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Iron-blooded zealots of war and flame who shatter fortifications and overwhelm guardians through relentless martial pressure."
+    sequences:
+      9:
+        title: "Iron Sentinel"
+        characteristics_required: 0
+        lore: "Tempered body and martial instinct forge an unyielding vanguard against occult horrors."
+        base_stats:
+          max_hp: 175
+          atk: 25
+          def: 9
+          speed: 100
+          crit_chance: 0.12
+          dodge_chance: 0.08
+          trap_resist: 0.15
+        passives:
+          - id: tempered_plate
+            name: "Tempered Frame"
+            description: "Stoic endurance bolsters base armor."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 2
+        abilities:
+          - id: cinder_cleave
+            name: "Cinder Cleave"
+            cooldown: 2
+            trigger: on_attack
+            description: "Delivers a heavy crimson slash that inflicts Bleeding."
+            effects:
+              - opcode: damage
+                amount: 12
+                scale_atk: 1.25
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: cinder_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#ef4444"
+              secondary_color: "#fef08a"
+              accent_color: "#f97316"
+              radius: 155.0
+              duration: 0.56
+              shake: 0.45
+      8:
+        title: "Pyre Provoker"
+        characteristics_required: 2
+        lore: "Ignites boiling blood into searing war-flame, sundering stone guardians and iron wards alike."
+        base_stats:
+          max_hp: 245
+          atk: 36
+          def: 13
+          speed: 105
+          crit_chance: 0.16
+          dodge_chance: 0.10
+          trap_resist: 0.20
+        passives:
+          - id: war_fervor
+            name: "War Fervor"
+            description: "Each clash steels the vanguard's striking force."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: scarlet_battering_ram
+            name: "Scarlet Battering Ram"
+            cooldown: 2
+            trigger: on_attack
+            description: "Explodes forward in fiery fury, tearing armor and dealing Fire damage."
+            effects:
+              - opcode: damage
+                amount: 20
+                scale_atk: 1.30
+                damage_type: FIRE
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: cinder_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#f97316"
+              secondary_color: "#ffffff"
+              accent_color: "#dc2626"
+              radius: 175.0
+              duration: 0.62
+              shake: 0.56
+      7:
+        title: "Calamity Knight"
+        characteristics_required: 3
+        lore: "A walking siege engine cloaked in crimson ember, capable of cleaving corrupted bishops in two."
+        base_stats:
+          max_hp: 340
+          atk: 50
+          def: 18
+          speed: 110
+          crit_chance: 0.22
+          dodge_chance: 0.12
+          trap_resist: 0.25
+        passives:
+          - id: unbreakable_bastion
+            name: "Unbreakable Bastion"
+            description: "Hardened crimson aura reinforces physical resilience."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 25
+        abilities:
+          - id: judgment_of_ruin
+            name: "Judgment of Ruin"
+            cooldown: 2
+            trigger: on_attack
+            description: "Calls down a catastrophic crimson strike, dealing massive Fire damage and healing on impact."
+            effects:
+              - opcode: lifesteal
+                amount: 32
+                scale_atk: 1.40
+                ratio: 0.25
+                damage_type: FIRE
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 3
+                potency: 10
+                target: target
+            vfx:
+              animation: cinder_cleave
+              sheet: anime_cinder_cleave
+              primary_color: "#ef4444"
+              secondary_color: "#ffffff"
+              accent_color: "#facc15"
+              radius: 195.0
+              duration: 0.68
+              shake: 0.65
+    ultimate_ability:
+      id: conquest_fire_hurricane
+      name: "Conqueror's Crimson Pyre"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Unleashes blazing anime flames with black ink streaks, inciting allied war frenzy."
+      effects:
+        - opcode: lifesteal
+          amount: 46
+          scale_atk: 1.90
+          ratio: 0.30
+          damage_type: FIRE
+        - opcode: apply_status
+          status: BLEEDING
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: cinder_cleave
+        sheet: anime_cinder_cleave
+        primary_color: "#ef4444"
+        secondary_color: "#ffffff"
+        accent_color: "#f97316"
+        radius: 215.0
+        duration: 0.80
+        shake: 0.84
+
+  demoness_frost:
+    id: demoness_frost
+    name: "Mirror Frost"
+    archetype: "Assassin & Black Flame"
+    tarot_name: "The Temptress"
+    tarot_numeral: "XII"
+    group: "Death & Shadow"
+    theme_color: "#ec4899"
+    secondary_color: "#67e8f9"
+    demigod_title: "Seq 4 · Demoness of Despair"
+    sigil: "shattered_mirror"
+    default_hat: "plague_hood"
+    default_coat: "violet"
+    default_weapon: "silver_cane_sword"
+    summary: "Deadly shadow assassins wielding mirror substitutes, invisible silk threads, black frost, and cursed violet flames."
+    sequences:
+      9:
+        title: "Assassin"
+        characteristics_required: 0
+        lore: "Light-footed stalker gliding unseen behind heavy dungeon pillars."
+        base_stats:
+          max_hp: 148
+          atk: 27
+          def: 6
+          speed: 124
+          crit_chance: 0.20
+          dodge_chance: 0.18
+          trap_resist: 0.22
+        passives:
+          - id: silk_stride
+            name: "Silk Stride"
+            description: "Feather-silent motion spikes critical lethality."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: ice_spider_kiss
+            name: "Black Frost Silk"
+            cooldown: 2
+            trigger: on_attack
+            description: "Snaps frozen invisible silk slicing armor and chilling limbs."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.15
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: black_frost_web
+              sheet: ""
+              primary_color: "#ec4899"
+              secondary_color: "#67e8f9"
+              accent_color: "#a855f7"
+              radius: 155.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Instigator"
+        characteristics_required: 2
+        lore: "Stirs chaos within rival ranks while striking exposed flanks."
+        base_stats:
+          max_hp: 208
+          atk: 38
+          def: 9
+          speed: 130
+          crit_chance: 0.25
+          dodge_chance: 0.23
+          trap_resist: 0.28
+        passives:
+          - id: mirror_substitute
+            name: "Mirror Substitute"
+            description: "Reflexive mirror swap elevates dodge rate."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.07
+        abilities:
+          - id: frostfire_lattice
+            name: "Magenta Frostfire"
+            cooldown: 2
+            trigger: on_attack
+            description: "Weaves freezing black flames around targets, infusing Curse."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.25
+                damage_type: FIRE
+              - opcode: apply_status
+                status: CURSED
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: black_frost_web
+              sheet: ""
+              primary_color: "#f472b6"
+              secondary_color: "#a5f3fc"
+              accent_color: "#7e22ce"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.52
+      7:
+        title: "Witch"
+        characteristics_required: 3
+        lore: "Combines crystalline hail, obsidian flame, and lethal charm."
+        base_stats:
+          max_hp: 282
+          atk: 52
+          def: 13
+          speed: 138
+          crit_chance: 0.30
+          dodge_chance: 0.28
+          trap_resist: 0.36
+        passives:
+          - id: calamitous_grace
+            name: "Frost Charm"
+            description: "Cold ruthlessness maximizes crit power."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.12
+        abilities:
+          - id: black_ice_cataclysm
+            name: "Black Flame & Frost"
+            cooldown: 2
+            trigger: on_attack
+            description: "Shatters crystallized silk webs for massive critical agony."
+            effects:
+              - opcode: lifesteal
+                amount: 30
+                scale_atk: 1.35
+                ratio: 0.30
+                damage_type: OCCULT
+            vfx:
+              animation: black_frost_web
+              sheet: ""
+              primary_color: "#ec4899"
+              secondary_color: "#ffffff"
+              accent_color: "#22d3ee"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.62
+    ultimate_ability:
+      id: mirror_witch_despair_web
+      name: "Web of Frozen Calamity"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Spins an intricate anime crystalline spider-web of ice and magenta-black fire."
+      effects:
+        - opcode: damage
+          amount: 46
+          scale_atk: 1.90
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: CURSED
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: black_frost_web
+        sheet: ""
+        primary_color: "#ec4899"
+        secondary_color: "#ffffff"
+        accent_color: "#67e8f9"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.78
+
+  hermit_arcana:
+    id: hermit_arcana
+    name: "Mystical Arcana"
+    archetype: "Starlight & Spells"
+    tarot_name: "The Hermit"
+    tarot_numeral: "XIII"
+    group: "Mind & Light"
+    theme_color: "#c084fc"
+    secondary_color: "#fde047"
+    demigod_title: "Seq 4 · Mysticologist"
+    sigil: "crimson_moon"
+    default_hat: "plague_hood"
+    default_coat: "violet"
+    default_weapon: "silver_cane_sword"
+    summary: "Keepers of forbidden fairy-tale reenactments and starry scrolls who summon meteors and arcane stars."
+    sequences:
+      9:
+        title: "Mystery Pryer"
+        characteristics_required: 0
+        lore: "Deciphers hidden astral knowledge directly from spirit whispers."
+        base_stats:
+          max_hp: 146
+          atk: 26
+          def: 6
+          speed: 110
+          crit_chance: 0.16
+          dodge_chance: 0.14
+          trap_resist: 0.25
+        passives:
+          - id: hidden_eye_sight
+            name: "Mystery Eye"
+            description: "Sees hidden enchantments and strike trajectories."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 3
+        abilities:
+          - id: arcane_pentagram_bolt
+            name: "Starlight Scroll"
+            cooldown: 2
+            trigger: on_attack
+            description: "Traces a violet pentagram launching occult meteors."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.12
+                damage_type: OCCULT
+                bypass_armor: true
+            vfx:
+              animation: arcane_constellation
+              sheet: ""
+              primary_color: "#c084fc"
+              secondary_color: "#fde047"
+              accent_color: "#818cf8"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.44
+      8:
+        title: "Melee Scholar"
+        characteristics_required: 2
+        lore: "Fuses mystic spell-plates with agile dueling footwork."
+        base_stats:
+          max_hp: 212
+          atk: 37
+          def: 11
+          speed: 118
+          crit_chance: 0.21
+          dodge_chance: 0.18
+          trap_resist: 0.34
+        passives:
+          - id: scroll_duelist
+            name: "Scroll Duelist"
+            description: "Combat spells reinforce agile evasion."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: starry_sword_sigil
+            name: "Starry Sigil Burst"
+            cooldown: 2
+            trigger: on_attack
+            description: "Drops falling star sigils that break stone armor."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.24
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: arcane_constellation
+              sheet: ""
+              primary_color: "#a855f7"
+              secondary_color: "#ffffff"
+              accent_color: "#facc15"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.52
+      7:
+        title: "Warlock"
+        characteristics_required: 3
+        lore: "Crafts bespoke witchcraft rituals fueled by celestial coordinates."
+        base_stats:
+          max_hp: 288
+          atk: 50
+          def: 14
+          speed: 124
+          crit_chance: 0.26
+          dodge_chance: 0.22
+          trap_resist: 0.42
+        passives:
+          - id: star_scroll_nexus
+            name: "Astral Nexus"
+            description: "Amplifies arcane damage and crit force."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: celestial_reenactment
+            name: "Mythical Starfall"
+            cooldown: 2
+            trigger: on_attack
+            description: "Detonates constellation lines raining luminous meteors."
+            effects:
+              - opcode: lifesteal
+                amount: 29
+                scale_atk: 1.32
+                ratio: 0.30
+                damage_type: OCCULT
+                bypass_armor: true
+            vfx:
+              animation: arcane_constellation
+              sheet: ""
+              primary_color: "#c084fc"
+              secondary_color: "#ffffff"
+              accent_color: "#fde047"
+              radius: 192.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: hidden_sage_starstorm
+      name: "Arcana Constellation Meteor"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Conjures a celestial violet-and-gold pentagram array raining meteors across the dungeon."
+      effects:
+        - opcode: damage
+          amount: 45
+          scale_atk: 1.88
+          damage_type: OCCULT
+          bypass_armor: true
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: arcane_constellation
+        sheet: ""
+        primary_color: "#c084fc"
+        secondary_color: "#ffffff"
+        accent_color: "#fde047"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.78
+
+  paragon_steam:
+    id: paragon_steam
+    name: "Steam Savant"
+    archetype: "Machinery & Craft"
+    tarot_name: "The Artificer"
+    tarot_numeral: "XIV"
+    group: "Law & Alchemy"
+    theme_color: "#d4a359"
+    secondary_color: "#fed7aa"
+    demigod_title: "Seq 4 · Alchemist"
+    sigil: "clockwork_key"
+    default_hat: "tricorne"
+    default_coat: "crimson"
+    default_weapon: "nighthawk_revolver"
+    summary: "Engineers of Church Steam & Machinery who deploy spinning brass sawblades, steam cannon blasts, and ward armor."
+    sequences:
+      9:
+        title: "Savant"
+        characteristics_required: 0
+        lore: "Perfect blueprint memory makes every firearm and gear construct strike truer."
+        base_stats:
+          max_hp: 162
+          atk: 25
+          def: 9
+          speed: 108
+          crit_chance: 0.14
+          dodge_chance: 0.11
+          trap_resist: 0.30
+        passives:
+          - id: gilded_chassis
+            name: "Brass Filigree"
+            description: "Precision brass bracing improves defense and trap handling."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: razor_cog_toss
+            name: "Steam Cog Sawblade"
+            cooldown: 2
+            trigger: on_attack
+            description: "Launches spinning riveted brass gears slicing through foes."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.15
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: brass_sawblade
+              sheet: ""
+              primary_color: "#d4a359"
+              secondary_color: "#ffffff"
+              accent_color: "#fb923c"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.44
+      8:
+        title: "Archaeologist"
+        characteristics_required: 2
+        lore: "Uncovers First Epoch mechanisms to shatter ancient dungeon traps."
+        base_stats:
+          max_hp: 228
+          atk: 36
+          def: 13
+          speed: 114
+          crit_chance: 0.18
+          dodge_chance: 0.14
+          trap_resist: 0.42
+        passives:
+          - id: ancient_mechanism
+            name: "Relic Calibration"
+            description: "Tuned ordnance lifts firepower and trap immunity."
+            effects:
+              - opcode: stat_mod
+                stat: trap_resist
+                kind: flat
+                value: 0.12
+        abilities:
+          - id: pressurized_cannonade
+            name: "Steam Piston Burst"
+            cooldown: 2
+            trigger: on_attack
+            description: "Detonates superheated gears shattering stone armor."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.25
+                damage_type: FIRE
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 8
+                target: target
+            vfx:
+              animation: brass_sawblade
+              sheet: ""
+              primary_color: "#eab308"
+              secondary_color: "#e2e8f0"
+              accent_color: "#f97316"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.55
+      7:
+        title: "Appraiser"
+        characteristics_required: 3
+        lore: "Spots every flaw in Sealed Artifacts and maximizes mechanical devastation."
+        base_stats:
+          max_hp: 310
+          atk: 49
+          def: 17
+          speed: 120
+          crit_chance: 0.24
+          dodge_chance: 0.16
+          trap_resist: 0.52
+        passives:
+          - id: artisan_precision
+            name: "Masterwork Tuning"
+            description: "Refined mechanical output adds base ATK."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: Roselle_chronograph_saw
+            name: "Orbital Clockwork Buzzsaw"
+            cooldown: 2
+            trigger: on_attack
+            description: "Orbits three blazing serrated brass saws shredding defenders."
+            effects:
+              - opcode: damage
+                amount: 30
+                scale_atk: 1.36
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 3
+                potency: 8
+                target: target
+            vfx:
+              animation: brass_sawblade
+              sheet: ""
+              primary_color: "#d4a359"
+              secondary_color: "#ffffff"
+              accent_color: "#ef4444"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.62
+    ultimate_ability:
+      id: roselle_steam_revolution
+      name: "Grand Clockwork Cataclysm"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Deploys roaring brass orbital sawblades & steam cannons across the chamber."
+      effects:
+        - opcode: damage
+          amount: 45
+          scale_atk: 1.88
+          damage_type: FIRE
+        - opcode: apply_status
+          status: ARMOR_SUNDER
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: brass_sawblade
+        sheet: ""
+        primary_color: "#d4a359"
+        secondary_color: "#ffffff"
+        accent_color: "#fb923c"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.78
+
+  wheel_of_fortune:
+    id: wheel_of_fortune
+    name: "Silver Fate"
+    archetype: "Luck & Probability"
+    tarot_name: "Wheel of Fortune"
+    tarot_numeral: "XV"
+    group: "Illusion & Fate"
+    theme_color: "#94a3b8"
+    secondary_color: "#34d399"
+    demigod_title: "Seq 4 · Misfortune Mage"
+    sigil: "clockwork_key"
+    default_hat: "top_hat"
+    default_coat: "emerald"
+    default_weapon: "silver_cane_sword"
+    summary: "Prophets of mercurial luck and silver dice whose strikes curve reality, dodge lethal traps, and trigger uncanny critical hits."
+    sequences:
+      9:
+        title: "Monster"
+        characteristics_required: 0
+        lore: "Sixth sense catches perilous omens seconds before blades fall."
+        base_stats:
+          max_hp: 152
+          atk: 24
+          def: 7
+          speed: 116
+          crit_chance: 0.22
+          dodge_chance: 0.20
+          trap_resist: 0.30
+        passives:
+          - id: premonition_spark
+            name: "Lucky Premonition"
+            description: "Uncanny luck raises critical hit and evasion odds."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: silver_die_flick
+            name: "Loaded Fate Die"
+            cooldown: 2
+            trigger: on_attack
+            description: "Hurls a spinning mercury die that bends luck and strikes critical nerves."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.12
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: DODGE_VEIL
+                duration: 2
+                potency: 0.25
+                target: self
+            vfx:
+              animation: fate_dice_meteor
+              sheet: ""
+              primary_color: "#94a3b8"
+              secondary_color: "#ffffff"
+              accent_color: "#34d399"
+              radius: 155.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Robot"
+        characteristics_required: 2
+        lore: "Calculates combat trajectories with icy, machine-like accuracy."
+        base_stats:
+          max_hp: 214
+          atk: 35
+          def: 11
+          speed: 122
+          crit_chance: 0.28
+          dodge_chance: 0.24
+          trap_resist: 0.38
+        passives:
+          - id: icy_calculation
+            name: "Cold Precision"
+            description: "Heightens evasion and trap evasion."
+            effects:
+              - opcode: stat_mod
+                stat: dodge_chance
+                kind: flat
+                value: 0.07
+        abilities:
+          - id: misfortune_coin
+            name: "Tails of Misfortune"
+            cooldown: 2
+            trigger: on_attack
+            description: "Inflicts sudden bad luck on guardians, stunning them mid-stride."
+            effects:
+              - opcode: damage
+                amount: 21
+                scale_atk: 1.22
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: fate_dice_meteor
+              sheet: ""
+              primary_color: "#cbd5e1"
+              secondary_color: "#ffffff"
+              accent_color: "#10b981"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.52
+      7:
+        title: "Lucky One"
+        characteristics_required: 3
+        lore: "Stores golden luck streaks until the entire dungeon bends to their will."
+        base_stats:
+          max_hp: 292
+          atk: 48
+          def: 15
+          speed: 130
+          crit_chance: 0.34
+          dodge_chance: 0.28
+          trap_resist: 0.48
+        passives:
+          - id: stored_serendipity
+            name: "Stored Serendipity"
+            description: "Pure good fortune elevates damage consistency."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 5
+        abilities:
+          - id: mercury_jackpot
+            name: "Mercury River Jackpot"
+            cooldown: 2
+            trigger: on_attack
+            description: "Rolls triple sixes, stealing life and piercing defenses."
+            effects:
+              - opcode: lifesteal
+                amount: 28
+                scale_atk: 1.30
+                ratio: 0.35
+                damage_type: OCCULT
+                bypass_armor: true
+            vfx:
+              animation: fate_dice_meteor
+              sheet: ""
+              primary_color: "#e2e8f0"
+              secondary_color: "#ffffff"
+              accent_color: "#34d399"
+              radius: 190.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: wheel_of_silver_reboot
+      name: "River of Fate Jackpot"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Drops a colossal silver fate die surrounded by emerald luck ribbons."
+      effects:
+        - opcode: lifesteal
+          amount: 44
+          scale_atk: 1.88
+          ratio: 0.40
+          damage_type: OCCULT
+          bypass_armor: true
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: fate_dice_meteor
+        sheet: ""
+        primary_color: "#94a3b8"
+        secondary_color: "#ffffff"
+        accent_color: "#34d399"
+        radius: 210.0
+        duration: 0.80
+        shake: 0.78
+
+  mother_alchemy:
+    id: mother_alchemy
+    name: "Crimson Harvest"
+    archetype: "Alchemy & Life"
+    tarot_name: "The Empress"
+    tarot_numeral: "XVI"
+    group: "Law & Alchemy"
+    theme_color: "#22c55e"
+    secondary_color: "#f43f5e"
+    demigod_title: "Seq 4 · Classical Alchemist"
+    sigil: "ashen_crow"
+    default_hat: "plague_hood"
+    default_coat: "emerald"
+    default_weapon: "silver_cane_sword"
+    summary: "Druid-surgeons of flesh, thorny vines, and potent alchemical blooms who sustain squads through brutal attrition."
+    sequences:
+      9:
+        title: "Planter"
+        characteristics_required: 0
+        lore: "Commands rapid botanical growth and potent herbal poultices."
+        base_stats:
+          max_hp: 170
+          atk: 23
+          def: 8
+          speed: 106
+          crit_chance: 0.12
+          dodge_chance: 0.11
+          trap_resist: 0.25
+        passives:
+          - id: verdant_vitality
+            name: "Verdant Vitality"
+            description: "Bountiful vitality swells maximum HP."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 18
+        abilities:
+          - id: barbed_vine_bloom
+            name: "Barbed Thorn Blossom"
+            cooldown: 2
+            trigger: on_attack
+            description: "Erupts poisoned emerald vines that leach vitality."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.10
+                ratio: 0.35
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: POISONED
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: thorn_blossom
+              sheet: ""
+              primary_color: "#22c55e"
+              secondary_color: "#bbf7d0"
+              accent_color: "#f43f5e"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.42
+      8:
+        title: "Doctor"
+        characteristics_required: 2
+        lore: "Surgical precision cleaves weak tendons while brewing rapid coagulants."
+        base_stats:
+          max_hp: 240
+          atk: 34
+          def: 12
+          speed: 112
+          crit_chance: 0.17
+          dodge_chance: 0.14
+          trap_resist: 0.34
+        passives:
+          - id: chirurgical_calm
+            name: "Anatomical Eye"
+            description: "Targets vital arteries cleanly and resists toxins."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: crimson_graft
+            name: "Flesh & Petal Suture"
+            cooldown: 2
+            trigger: on_attack
+            description: "Slices foes cleanly while purging poison and healing wounds."
+            effects:
+              - opcode: lifesteal
+                amount: 21
+                scale_atk: 1.22
+                ratio: 0.40
+                damage_type: PHYSICAL
+              - opcode: cleanse
+                statuses: ["POISONED", "BLEEDING"]
+                target: self
+            vfx:
+              animation: thorn_blossom
+              sheet: ""
+              primary_color: "#10b981"
+              secondary_color: "#ffffff"
+              accent_color: "#fb7185"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.50
+      7:
+        title: "Harvest Priest"
+        characteristics_required: 3
+        lore: "Manifests terrifying blood-red blossoms that blossom directly off fallen foes."
+        base_stats:
+          max_hp: 330
+          atk: 46
+          def: 16
+          speed: 116
+          crit_chance: 0.22
+          dodge_chance: 0.16
+          trap_resist: 0.44
+        passives:
+          - id: bounty_of_earth
+            name: "Fertile Sanctuary"
+            description: "Abundant life increases max HP and recovery."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 28
+        abilities:
+          - id: scarlet_lotus_harvest
+            name: "Scarlet Lotus Harvest"
+            cooldown: 2
+            trigger: on_attack
+            description: "Blooms a towering crimson lotus draining an entire room."
+            effects:
+              - opcode: lifesteal
+                amount: 29
+                scale_atk: 1.32
+                ratio: 0.45
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: POISONED
+                duration: 3
+                potency: 8
+                target: target
+            vfx:
+              animation: thorn_blossom
+              sheet: ""
+              primary_color: "#22c55e"
+              secondary_color: "#ffffff"
+              accent_color: "#e11d48"
+              radius: 192.0
+              duration: 0.68
+              shake: 0.58
+    ultimate_ability:
+      id: brood_hive_garden
+      name: "Grand Alchemical Bloom"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Unfolds radial thorny emerald vines and crimson lotus petals healing the entire army."
+      effects:
+        - opcode: lifesteal
+          amount: 42
+          scale_atk: 1.82
+          ratio: 0.55
+          damage_type: OCCULT
+      vfx:
+        animation: thorn_blossom
+        sheet: ""
+        primary_color: "#22c55e"
+        secondary_color: "#ffffff"
+        accent_color: "#f43f5e"
+        radius: 212.0
+        duration: 0.80
+        shake: 0.74
+
+  moon_sanguine:
+    id: moon_sanguine
+    name: "Sanguine Apothecary"
+    archetype: "Blood & Moon"
+    tarot_name: "The Moon"
+    tarot_numeral: "XVII"
+    group: "Law & Alchemy"
+    theme_color: "#e11d48"
+    secondary_color: "#fda4af"
+    demigod_title: "Seq 4 · Shaman King"
+    sigil: "crimson_moon"
+    default_hat: "top_hat"
+    default_coat: "crimson"
+    default_weapon: "silver_cane_sword"
+    summary: "Aristocrats of crimson alchemy and moonlit bat-swarms who drink vitality from every wounded foe."
+    sequences:
+      9:
+        title: "Apothecary"
+        characteristics_required: 0
+        lore: "Brews crimson longevity draughts and moon-tinctures mid-combat."
+        base_stats:
+          max_hp: 162
+          atk: 24
+          def: 8
+          speed: 112
+          crit_chance: 0.14
+          dodge_chance: 0.14
+          trap_resist: 0.24
+        passives:
+          - id: blood_elixir_affinity
+            name: "Moonlit Vessel"
+            description: "Boosted vitality and arcane siphon."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 14
+        abilities:
+          - id: sanguine_bat_arc
+            name: "Crimson Bat Swarm"
+            cooldown: 2
+            trigger: on_attack
+            description: "Releases a swarm of shadow bats under a blood crescent."
+            effects:
+              - opcode: lifesteal
+                amount: 14
+                scale_atk: 1.12
+                ratio: 0.40
+                damage_type: OCCULT
+            vfx:
+              animation: crimson_bat_eclipse
+              sheet: ""
+              primary_color: "#e11d48"
+              secondary_color: "#ffe4e6"
+              accent_color: "#9f1239"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.44
+      8:
+        title: "Beast Tamer"
+        characteristics_required: 2
+        lore: "Commands night creatures and inflicts tearing lacerations."
+        base_stats:
+          max_hp: 224
+          atk: 36
+          def: 11
+          speed: 118
+          crit_chance: 0.19
+          dodge_chance: 0.18
+          trap_resist: 0.30
+        passives:
+          - id: primal_moonlight
+            name: "Moonlight Pact"
+            description: "Enhances critical strikes under red moonbeams."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: blood_eclipse_bite
+            name: "Blood-Moon Fang"
+            cooldown: 2
+            trigger: on_attack
+            description: "Siphons deep health and inflicts heavy Bleeding."
+            effects:
+              - opcode: lifesteal
+                amount: 21
+                scale_atk: 1.24
+                ratio: 0.42
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 3
+                potency: 7
+                target: target
+            vfx:
+              animation: crimson_bat_eclipse
+              sheet: ""
+              primary_color: "#f43f5e"
+              secondary_color: "#ffffff"
+              accent_color: "#881337"
+              radius: 175.0
+              duration: 0.64
+              shake: 0.52
+      7:
+        title: "Sanguine Viscount"
+        characteristics_required: 3
+        lore: "Dissolves into bats, shrugging off steel while drinking enemy vitality."
+        base_stats:
+          max_hp: 306
+          atk: 49
+          def: 15
+          speed: 126
+          crit_chance: 0.25
+          dodge_chance: 0.23
+          trap_resist: 0.38
+        passives:
+          - id: immortal_blood_core
+            name: "Sanguine Aristocracy"
+            description: "Increases speed and base attack power."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 5
+        abilities:
+          - id: crimson_abyss_waltz
+            name: "Blood Eclipse Waltz"
+            cooldown: 2
+            trigger: on_attack
+            description: "Washes foes in a roaring crimson crescent storm."
+            effects:
+              - opcode: lifesteal
+                amount: 30
+                scale_atk: 1.34
+                ratio: 0.45
+                damage_type: OCCULT
+            vfx:
+              animation: crimson_bat_eclipse
+              sheet: ""
+              primary_color: "#e11d48"
+              secondary_color: "#ffffff"
+              accent_color: "#fb7185"
+              radius: 192.0
+              duration: 0.68
+              shake: 0.60
+    ultimate_ability:
+      id: full_blood_moon_symphony
+      name: "Primal Blood Moon Eclipse"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Conjures a giant scarlet moon overhead blasting sweeping shadow-bat crescents."
+      effects:
+        - opcode: lifesteal
+          amount: 44
+          scale_atk: 1.88
+          ratio: 0.50
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: BLEEDING
+          duration: 3
+          potency: 9
+          target: target
+      vfx:
+        animation: crimson_bat_eclipse
+        sheet: ""
+        primary_color: "#e11d48"
+        secondary_color: "#ffffff"
+        accent_color: "#9f1239"
+        radius: 212.0
+        duration: 0.80
+        shake: 0.78
+
+  abyss_devil:
+    id: abyss_devil
+    name: "Infernal Fiend"
+    archetype: "Corruption & Claws"
+    tarot_name: "The Devil"
+    tarot_numeral: "XVIII"
+    group: "Death & Shadow"
+    theme_color: "#b91c1c"
+    secondary_color: "#d946ef"
+    demigod_title: "Seq 4 · Demon"
+    sigil: "scarlet_eye"
+    default_hat: "plague_hood"
+    default_coat: "crimson"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Harbingers of sulfur flame and razor-sharp devil claws who shred guardians in triple magenta-crimson arcs."
+    sequences:
+      9:
+        title: "Criminal"
+        characteristics_required: 0
+        lore: "Ruffian brutality sharpened into relentless killing intent."
+        base_stats:
+          max_hp: 168
+          atk: 27
+          def: 8
+          speed: 114
+          crit_chance: 0.16
+          dodge_chance: 0.12
+          trap_resist: 0.15
+        passives:
+          - id: ruthless_edge
+            name: "Coldblooded Edge"
+            description: "Raises raw attack and crit."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 3
+        abilities:
+          - id: brimstone_rend
+            name: "Sulfur Claw Rend"
+            cooldown: 2
+            trigger: on_attack
+            description: "Rakes three jagged crimson claw tears causing severe Bleeding."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.25
+                damage_type: CORRUPTION
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 2
+                potency: 7
+                target: target
+            vfx:
+              animation: hellfire_claws
+              sheet: anime_cinder_cleave
+              primary_color: "#b91c1c"
+              secondary_color: "#f0abfc"
+              accent_color: "#d946ef"
+              radius: 158.0
+              duration: 0.56
+              shake: 0.48
+      8:
+        title: "Unwinged Angel"
+        characteristics_required: 2
+        lore: "Exudes cold sulfur malice that rusts weapons and weakens armor."
+        base_stats:
+          max_hp: 235
+          atk: 39
+          def: 12
+          speed: 120
+          crit_chance: 0.21
+          dodge_chance: 0.15
+          trap_resist: 0.20
+        passives:
+          - id: iron_horns
+            name: "Fiendish Carapace"
+            description: "Thickens defensive scales."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: abyssal_malice_rake
+            name: "Abyssal Malice Rake"
+            cooldown: 2
+            trigger: on_attack
+            description: "Explodes sulfur flame claws shattering ward defenses."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.32
+                damage_type: CORRUPTION
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 8
+                target: target
+            vfx:
+              animation: hellfire_claws
+              sheet: anime_cinder_cleave
+              primary_color: "#dc2626"
+              secondary_color: "#ffffff"
+              accent_color: "#c026d3"
+              radius: 176.0
+              duration: 0.62
+              shake: 0.58
+      7:
+        title: "Serial Killer"
+        characteristics_required: 3
+        lore: "Channels abyssal sulfur fire and instantaneous execution lunges."
+        base_stats:
+          max_hp: 320
+          atk: 53
+          def: 16
+          speed: 126
+          crit_chance: 0.27
+          dodge_chance: 0.18
+          trap_resist: 0.28
+        passives:
+          - id: killer_instinct
+            name: "Demonic Frenzy"
+            description: "Boosts critical precision and lethality."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.08
+        abilities:
+          - id: dark_flames_cross_slash
+            name: "Sulfur Hellfire Cross"
+            cooldown: 2
+            trigger: on_attack
+            description: "Detonates dark crimson claws that siphon HP and curse victims."
+            effects:
+              - opcode: lifesteal
+                amount: 31
+                scale_atk: 1.40
+                ratio: 0.30
+                damage_type: CORRUPTION
+            vfx:
+              animation: hellfire_claws
+              sheet: anime_cinder_cleave
+              primary_color: "#b91c1c"
+              secondary_color: "#ffffff"
+              accent_color: "#e879f9"
+              radius: 194.0
+              duration: 0.68
+              shake: 0.66
+    ultimate_ability:
+      id: abyss_demon_apocalypse
+      name: "Sulfur Abyss Claw Rend"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Erupts massive parallel demon claws in black-violet sulfur hellfire."
+      effects:
+        - opcode: damage
+          amount: 48
+          scale_atk: 1.95
+          damage_type: CORRUPTION
+        - opcode: apply_status
+          status: CURSED
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: hellfire_claws
+        sheet: anime_cinder_cleave
+        primary_color: "#b91c1c"
+        secondary_color: "#ffffff"
+        accent_color: "#d946ef"
+        radius: 215.0
+        duration: 0.80
+        shake: 0.84
+
+  chained_curse:
+    id: chained_curse
+    name: "Wraith Prisoner"
+    archetype: "Shackles & Lycan"
+    tarot_name: "The Tower"
+    tarot_numeral: "XIX"
+    group: "Death & Shadow"
+    theme_color: "#8b5cf6"
+    secondary_color: "#e11d48"
+    demigod_title: "Seq 4 · Puppet of Restraint"
+    sigil: "ashen_crow"
+    default_hat: "plague_hood"
+    default_coat: "obsidian"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Masters of spectral iron chains and feral silver transformations who bind guardians in unbreakable ghostly shackles."
+    sequences:
+      9:
+        title: "Prisoner"
+        characteristics_required: 0
+        lore: "Breaks physical cages cleanly and turns heavy chains into flails."
+        base_stats:
+          max_hp: 172
+          atk: 25
+          def: 9
+          speed: 112
+          crit_chance: 0.14
+          dodge_chance: 0.13
+          trap_resist: 0.22
+        passives:
+          - id: tempered_shackles
+            name: "Tempered Shackles"
+            description: "Heavy iron links thicken defense."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: ghostly_chain_bind
+            name: "Phantom Shackle Lash"
+            cooldown: 2
+            trigger: on_attack
+            description: "Crisscrosses spectral violet chains that stun and tear foes."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.20
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: spectral_chains
+              sheet: ""
+              primary_color: "#8b5cf6"
+              secondary_color: "#ede9fe"
+              accent_color: "#e11d48"
+              radius: 158.0
+              duration: 0.58
+              shake: 0.45
+      8:
+        title: "Lunatic"
+        characteristics_required: 2
+        lore: "Unleashes controlled madness bursts that triple brute strength."
+        base_stats:
+          max_hp: 238
+          atk: 37
+          def: 12
+          speed: 120
+          crit_chance: 0.19
+          dodge_chance: 0.16
+          trap_resist: 0.28
+        passives:
+          - id: shackled_wrath
+            name: "Restrained Wrath"
+            description: "Contained fury intensifies strikes."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: feral_chain_burst
+            name: "Lycan Chain Shatter"
+            cooldown: 2
+            trigger: on_attack
+            description: "Snaps restraining iron in a crimson shockwave causing Bleeding."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.28
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: BLEEDING
+                duration: 3
+                potency: 7
+                target: target
+            vfx:
+              animation: spectral_chains
+              sheet: ""
+              primary_color: "#a78bfa"
+              secondary_color: "#ffffff"
+              accent_color: "#f43f5e"
+              radius: 176.0
+              duration: 0.64
+              shake: 0.56
+      7:
+        title: "Werewolf"
+        characteristics_required: 3
+        lore: "Tears through obsidian armor under blood-moon curses."
+        base_stats:
+          max_hp: 325
+          atk: 50
+          def: 16
+          speed: 126
+          crit_chance: 0.25
+          dodge_chance: 0.20
+          trap_resist: 0.36
+        passives:
+          - id: moon_fur
+            name: "Spectral Pelt"
+            description: "Raises maximum health and agility."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 25
+        abilities:
+          - id: wraith_iron_cataclysm
+            name: "Wraith Chain Execution"
+            cooldown: 2
+            trigger: on_attack
+            description: "Entangles defenders in unbreakable wraith chains and drains life."
+            effects:
+              - opcode: lifesteal
+                amount: 30
+                scale_atk: 1.35
+                ratio: 0.35
+                damage_type: OCCULT
+            vfx:
+              animation: spectral_chains
+              sheet: ""
+              primary_color: "#8b5cf6"
+              secondary_color: "#ffffff"
+              accent_color: "#e11d48"
+              radius: 192.0
+              duration: 0.68
+              shake: 0.64
+    ultimate_ability:
+      id: abyssal_shackle_prison
+      name: "Cursed Chain Sanctuary"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Launches crisscrossing ethereal iron chains & crimson werewolf claws across the room."
+      effects:
+        - opcode: lifesteal
+          amount: 45
+          scale_atk: 1.90
+          ratio: 0.35
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: spectral_chains
+        sheet: ""
+        primary_color: "#8b5cf6"
+        secondary_color: "#ffffff"
+        accent_color: "#e11d48"
+        radius: 212.0
+        duration: 0.80
+        shake: 0.80
+
+  justiciar_order:
+    id: justiciar_order
+    name: "Iron Arbiter"
+    archetype: "Law & Prohibition"
+    tarot_name: "Judgement"
+    tarot_numeral: "XX"
+    group: "Law & Alchemy"
+    theme_color: "#f59e0b"
+    secondary_color: "#e2e8f0"
+    demigod_title: "Seq 4 · Imperative Mage"
+    sigil: "iron_chalice"
+    default_hat: "crown"
+    default_coat: "obsidian"
+    default_weapon: "crimson_ritual_halberd"
+    summary: "Enforcers of Golden Law who pronounce absolute verdicts in battle, crushing forbidden spells with golden iron pillars."
+    sequences:
+      9:
+        title: "Arbiter"
+        characteristics_required: 0
+        lore: "Commands immediate authority inside chaotic sanctums."
+        base_stats:
+          max_hp: 170
+          atk: 25
+          def: 9
+          speed: 108
+          crit_chance: 0.14
+          dodge_chance: 0.11
+          trap_resist: 0.25
+        passives:
+          - id: sovereign_posture
+            name: "Magistrate Stance"
+            description: "Steadfast authority enhances defense and trap resistance."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 3
+        abilities:
+          - id: verdict_slam
+            name: "Golden Verdict Slam"
+            cooldown: 2
+            trigger: on_attack
+            description: "Manifests radiant scales of law crashing down onto violators."
+            effects:
+              - opcode: damage
+                amount: 14
+                scale_atk: 1.22
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: iron_verdict_pillar
+              sheet: ""
+              primary_color: "#f59e0b"
+              secondary_color: "#ffffff"
+              accent_color: "#cbd5e1"
+              radius: 160.0
+              duration: 0.58
+              shake: 0.48
+      8:
+        title: "Sheriff"
+        characteristics_required: 2
+        lore: "Tracks rogue Beyonders across districts and shuts down ambushes."
+        base_stats:
+          max_hp: 236
+          atk: 36
+          def: 13
+          speed: 115
+          crit_chance: 0.19
+          dodge_chance: 0.14
+          trap_resist: 0.34
+        passives:
+          - id: lawbound_aura
+            name: "Sheriff's Warrant"
+            description: "Precision law enforcement raises ATK and crit."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: flat
+                value: 4
+        abilities:
+          - id: iron_injunction
+            name: "Prohibition Decree"
+            cooldown: 2
+            trigger: on_attack
+            description: "Strikes with iron-gold law stripping defensive wards."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.30
+                damage_type: PHYSICAL
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 8
+                target: target
+            vfx:
+              animation: iron_verdict_pillar
+              sheet: ""
+              primary_color: "#fbbf24"
+              secondary_color: "#ffffff"
+              accent_color: "#94a3b8"
+              radius: 178.0
+              duration: 0.64
+              shake: 0.56
+      7:
+        title: "Interrogator"
+        characteristics_required: 3
+        lore: "Pronounces spiritual lashes that force truth and crush defiance."
+        base_stats:
+          max_hp: 325
+          atk: 50
+          def: 17
+          speed: 120
+          crit_chance: 0.24
+          dodge_chance: 0.17
+          trap_resist: 0.42
+        passives:
+          - id: imperative_edict
+            name: "Imperative Edict"
+            description: "Lawful superiority strengthens vital resilience."
+            effects:
+              - opcode: stat_mod
+                stat: max_hp
+                kind: flat
+                value: 24
+        abilities:
+          - id: spiritual_tribunal
+            name: "Cathedral Tribunal"
+            cooldown: 2
+            trigger: on_attack
+            description: "Drops an iron verdict column ignoring partial armor and stunning."
+            effects:
+              - opcode: damage
+                amount: 31
+                scale_atk: 1.38
+                damage_type: MIND
+                bypass_armor: true
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: iron_verdict_pillar
+              sheet: ""
+              primary_color: "#f59e0b"
+              secondary_color: "#ffffff"
+              accent_color: "#ef4444"
+              radius: 194.0
+              duration: 0.68
+              shake: 0.64
+    ultimate_ability:
+      id: decree_chaos_forbidden
+      name: "Prohibition: Eternal Verdict"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Summons gleaming golden Scales of Law overhead and drops a massive judgment beam."
+      effects:
+        - opcode: damage
+          amount: 46
+          scale_atk: 1.92
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: STUNNED
+          duration: 2
+          potency: 1
+          target: target
+      vfx:
+        animation: iron_verdict_pillar
+        sheet: ""
+        primary_color: "#f59e0b"
+        secondary_color: "#ffffff"
+        accent_color: "#cbd5e1"
+        radius: 214.0
+        duration: 0.80
+        shake: 0.80
+
+  black_emperor:
+    id: black_emperor
+    name: "Shadow Sovereign"
+    archetype: "Distortion & Gravity"
+    tarot_name: "The Emperor"
+    tarot_numeral: "XXI"
+    group: "Law & Alchemy"
+    theme_color: "#ca8a04"
+    secondary_color: "#7c3aed"
+    demigod_title: "Seq 4 · Earl of the Fallen"
+    sigil: "crown"
+    default_hat: "crown"
+    default_coat: "obsidian"
+    default_weapon: "silver_cane_sword"
+    summary: "Crowned monarchs of Rule Distortion and Disorder who invert enemy buffs, crush bodies in gravity wells, and seize rule."
+    sequences:
+      9:
+        title: "Lawyer"
+        characteristics_required: 0
+        lore: "Exploits every fissure in magical rules to maximize combat leverage."
+        base_stats:
+          max_hp: 162
+          atk: 26
+          def: 8
+          speed: 112
+          crit_chance: 0.16
+          dodge_chance: 0.14
+          trap_resist: 0.25
+        passives:
+          - id: sovereign_loophole
+            name: "Imperial Loophole"
+            description: "Bends rules to raise crit and trap resistance."
+            effects:
+              - opcode: stat_mod
+                stat: crit_chance
+                kind: flat
+                value: 0.06
+        abilities:
+          - id: distortion_pulse
+            name: "Order Distortion"
+            cooldown: 2
+            trigger: on_attack
+            description: "Warps space and gravity in imperial black-gold shockwaves."
+            effects:
+              - opcode: damage
+                amount: 15
+                scale_atk: 1.15
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 2
+                potency: 6
+                target: target
+            vfx:
+              animation: gravity_distortion
+              sheet: ""
+              primary_color: "#ca8a04"
+              secondary_color: "#fde047"
+              accent_color: "#7c3aed"
+              radius: 160.0
+              duration: 0.58
+              shake: 0.46
+      8:
+        title: "Barbarian"
+        characteristics_required: 2
+        lore: "Brutally amplifies rule distortion into thunderous physical impacts."
+        base_stats:
+          max_hp: 230
+          atk: 38
+          def: 12
+          speed: 116
+          crit_chance: 0.21
+          dodge_chance: 0.16
+          trap_resist: 0.32
+        passives:
+          - id: rule_breaker
+            name: "Disorder Surge"
+            description: "Raises attack percentage and armor resilience."
+            effects:
+              - opcode: stat_mod
+                stat: atk
+                kind: pct
+                value: 0.10
+        abilities:
+          - id: imperial_gravitas
+            name: "Black Gravity Crush"
+            cooldown: 2
+            trigger: on_attack
+            description: "Pins foes inside a gilded gravity well, stunning on impact."
+            effects:
+              - opcode: damage
+                amount: 22
+                scale_atk: 1.28
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: STUNNED
+                duration: 1
+                potency: 1
+                target: target
+            vfx:
+              animation: gravity_distortion
+              sheet: ""
+              primary_color: "#eab308"
+              secondary_color: "#ffffff"
+              accent_color: "#9333ea"
+              radius: 178.0
+              duration: 0.64
+              shake: 0.56
+      7:
+        title: "Briber"
+        characteristics_required: 3
+        lore: "Weakens guardian ferocity and confiscates vitality through imperial decree."
+        base_stats:
+          max_hp: 312
+          atk: 51
+          def: 16
+          speed: 124
+          crit_chance: 0.26
+          dodge_chance: 0.20
+          trap_resist: 0.40
+        passives:
+          - id: fallen_crown_majesty
+            name: "Crown of Disorder"
+            description: "Majesty strengthens base guard and max HP."
+            effects:
+              - opcode: stat_mod
+                stat: def
+                kind: flat
+                value: 4
+        abilities:
+          - id: exploit_and_magnify
+            name: "Exploit & Magnify"
+            cooldown: 2
+            trigger: on_attack
+            description: "Magnifies distorted strikes to shatter armor and steal life."
+            effects:
+              - opcode: lifesteal
+                amount: 31
+                scale_atk: 1.36
+                ratio: 0.35
+                damage_type: OCCULT
+              - opcode: apply_status
+                status: ARMOR_SUNDER
+                duration: 3
+                potency: 9
+                target: target
+            vfx:
+              animation: gravity_distortion
+              sheet: ""
+              primary_color: "#ca8a04"
+              secondary_color: "#ffffff"
+              accent_color: "#7c3aed"
+              radius: 194.0
+              duration: 0.68
+              shake: 0.64
+    ultimate_ability:
+      id: black_emperor_mausoleum
+      name: "Imperial Gravity Mausoleum"
+      cooldown: 5
+      trigger: on_ultimate
+      description: "Warps the dungeon floor inside obsidian-gold gravity rings and geometrical fractures."
+      effects:
+        - opcode: lifesteal
+          amount: 46
+          scale_atk: 1.92
+          ratio: 0.40
+          damage_type: OCCULT
+        - opcode: apply_status
+          status: ARMOR_SUNDER
+          duration: 3
+          potency: 10
+          target: target
+      vfx:
+        animation: gravity_distortion
+        sheet: ""
+        primary_color: "#ca8a04"
+        secondary_color: "#ffffff"
+        accent_color: "#7c3aed"
+        radius: 215.0
+        duration: 0.80
+        shake: 0.82

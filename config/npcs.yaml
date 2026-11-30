@@ -1,0 +1,130 @@
+version: "1.0"
+npcs:
+  old_neil:
+    id: old_neil
+    name: "Old Neil"
+    title: "Apothecary & Mysticism Mentor"
+    station: "Alchemy Counter"
+    hub_pos: [3, 4]
+    service: "potion_shop"
+    sprite: "res://assets/sprites/npcs/old_neil.png"
+    portrait: "res://assets/sprites/portraits/old_neil.png"
+    greeting: "Careful with your Spirit Echoes, lad. Potions keep Beyonders sane when the seals start howling—and bring me Beyonder Characteristics whenever you are ready to advance your Sequence."
+    dialogue:
+      - prompt: "Tell me about Sealed Artifacts and Corruption."
+        reply: "Every Sealed Artifact carries a living curse alongside its blessing. Stack too many inside one castle and Corruption climbs past 110—turning your own Fortress into an Abyssal Breach!"
+      - prompt: "How does Sequence Advancement work?"
+        reply: "Shatter a rival Demigod's Castle Throne & Core to distill Beyonder Characteristics. Two Characteristics unlock Sequence 8; three more elevate you to Sequence 7."
+
+  captain_dunn:
+    id: captain_dunn
+    name: "Captain Dunn"
+    title: "Nighthawk Squad & Monster Commander"
+    station: "Castle War Table"
+    hub_pos: [13, 3]
+    service: "army_barracks"
+    sprite: "res://assets/sprites/npcs/captain_dunn.png"
+    portrait: "res://assets/sprites/portraits/captain_dunn.png"
+    greeting: "A Dungeon Master marching against fortified castles must command both loyal Humans and bound Monsters. Draft up to four allies—vanguards, marksmen, warhounds, or gargoyles—for every siege."
+    dialogue:
+      - prompt: "Which army formation do you advise?"
+        reply: "Mix Humans and Monsters: pair an Obsidian Gargoyle or Clockwork Vanguard on the front line with a Nighthawk Rifleman or Whispering Stalker behind them! Toggle stances with [F] mid-delve."
+      - prompt: "What happens if a squadmate falls inside a dungeon?"
+        reply: "Their spiritual projection dissolves for that raid, while their contract in your Castle Barracks persists back at your Throne Hall."
+
+  madame_daly:
+    id: madame_daly
+    name: "Madame Daly"
+    title: "Curio Broker & Spirit Medium"
+    station: "Gilded Armory Desk"
+    hub_pos: [3, 9]
+    service: "gear_shop"
+    sprite: "res://assets/sprites/npcs/madame_daly.png"
+    portrait: "res://assets/sprites/portraits/madame_daly.png"
+    greeting: "Looking for finer steel, silvered revolvers, or armor stitched with spirit thread? Step closer and let me measure your aura."
+    dialogue:
+      - prompt: "Do revolvers let me shoot across castle chambers?"
+        reply: "Indeed. Equipping the Nighthawk Revolver extends your basic attack range to 2 tiles, letting you pick off Mirror Marionettes before they strike."
+
+  archivist_roselle:
+    id: archivist_roselle
+    name: "Archivist Roselle"
+    title: "Master of Castle Architecture"
+    station: "Drafting Lectern"
+    hub_pos: [16, 4]
+    service: "dungeon_editor"
+    sprite: "res://assets/sprites/npcs/archivist_roselle.png"
+    portrait: "res://assets/sprites/portraits/archivist_roselle.png"
+    greeting: "Your own castle fortifications await design. Remember the Crimson Covenant: every Gatehouse must preserve an unbroken walkable path to its Royal Throne & Core."
+    dialogue:
+      - prompt: "Why does the Covenant forbid walling off the Throne Core?"
+        reply: "An unbreachable citadel starves the ritual resonance—the server runs orthogonal BFS verification on every layout save and rejects sealed Cores immediately."
+
+  mr_azik:
+    id: mr_azik
+    name: "Mr. Azik"
+    title: "Cartographer of Rival Castles"
+    station: "Grand World Chart"
+    hub_pos: [6, 3]
+    service: "world_map"
+    sprite: "res://assets/sprites/npcs/mr_azik.png"
+    portrait: "res://assets/sprites/portraits/mr_azik.png"
+    greeting: "Three rival Dungeon Masters rule fortified castles across Backlund and the southern abyss. Lead your Humans and Monsters in person or dispatch an automated deterministic siege."
+    dialogue:
+      - prompt: "Who should I challenge first?"
+        reply: "Begin with Lord Vance's Fogbound Cellar—a Sequence 9 castle stronghold ideal for blooding your mixed Human and Monster squad."
+
+  miss_sharron:
+    id: miss_sharron
+    name: "Miss Sharron"
+    title: "Shadow Bounty Broker"
+    station: "Candlelit Alcove"
+    hub_pos: [16, 9]
+    service: "bounties"
+    sprite: "res://assets/sprites/npcs/miss_sharron.png"
+    portrait: "res://assets/sprites/portraits/miss_sharron.png"
+    greeting: "Contracts whispered through the spirit world pay handsomely in Spirit Echoes and alchemical ordnance. Return when a deed is done."
+    dialogue:
+      - prompt: "How are bounties verified?"
+        reply: "Every victory, advancement, and squad muster is recorded in the PostgreSQL chronicle. Claim rewards the moment a condition clears."
+
+bounties:
+  first_blood:
+    id: first_blood
+    name: "First Conquest"
+    description: "Defeat any rival Dungeon Master and seize ownership (OCCUPIED) of their sanctum."
+    condition_type: "win_raid"
+    reward_gold: 150
+    reward_potions:
+      crimson_firebomb: 2
+    reward_gear: null
+
+  army_commander:
+    id: army_commander
+    name: "Full Beyonder Cohort"
+    description: "Command a full 4-unit Army Squad inside Captain Dunn's Barracks."
+    condition_type: "squad_size_4"
+    reward_gold: 120
+    reward_potions:
+      crimson_vitality_potion: 2
+    reward_gear: null
+
+  sequence_eight:
+    id: sequence_eight
+    name: "Ascend to Sequence 8"
+    description: "Consume Beyonder Characteristics to reach Sequence 8 or higher."
+    condition_type: "sequence_8"
+    reward_gold: 200
+    reward_potions:
+      spirit_elixir: 2
+    reward_gear: null
+
+  abyssal_survivor:
+    id: abyssal_survivor
+    name: "Witness of the Crimson Moon"
+    description: "Conquer Archon Malakor's ABYSSAL_BREACH Cathedral of the Crimson Moon."
+    condition_type: "win_abyssal"
+    reward_gold: 300
+    reward_potions:
+      crimson_firebomb: 2
+    reward_gear: "sun_brooch"

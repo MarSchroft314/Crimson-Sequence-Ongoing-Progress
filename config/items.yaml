@@ -1,0 +1,322 @@
+version: "1.0"
+max_equipped_per_raid: 4
+consumables:
+  crimson_vitality_potion:
+    id: crimson_vitality_potion
+    name: "Crimson Vitality Phial"
+    sigil: "vitality"
+    sprite: "res://assets/sprites/items/potion_crimson_vitality_potion.png"
+    price: 45
+    rarity: "Common"
+    trigger: on_low_hp
+    trigger_threshold: 0.45
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Concentrated blood-rose essence brewed by Backlund apothecaries."
+    description: "Restores 55 HP instantly on use or when HP drops below 45%."
+    effects:
+      - opcode: heal
+        amount: 55
+        target: self
+
+  sanity_draught:
+    id: sanity_draught
+    name: "Sanity Draught"
+    sigil: "draught"
+    sprite: "res://assets/sprites/items/potion_sanity_draught.png"
+    price: 55
+    rarity: "Common"
+    trigger: on_low_hp
+    trigger_threshold: 0.55
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Distilled moonflower extract that clears madness and knits torn spirit threads."
+    description: "Heals 45 HP and cleanses CURSED, SANITY_SHATTER, and POISONED."
+    effects:
+      - opcode: heal
+        amount: 45
+        target: self
+      - opcode: cleanse
+        statuses: ["CURSED", "SANITY_SHATTER", "POISONED"]
+
+  spirit_elixir:
+    id: spirit_elixir
+    name: "Spirit Elixir"
+    sigil: "elixir"
+    sprite: "res://assets/sprites/items/potion_spirit_elixir.png"
+    price: 65
+    rarity: "Uncommon"
+    trigger: on_raid_start
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Luminescent midnight-blue tincture refilling exhausted spiritual pathways."
+    description: "Heals 25 HP and empowers strikes (+6 ATK) while refreshing ability flow."
+    effects:
+      - opcode: heal
+        amount: 25
+        target: self
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 6
+
+  alchemical_stimulant:
+    id: alchemical_stimulant
+    name: "Alchemical Stimulant"
+    sigil: "stimulant"
+    sprite: "res://assets/sprites/items/potion_alchemical_stimulant.png"
+    price: 70
+    rarity: "Uncommon"
+    trigger: on_elite_or_boss
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Pressurized crimson ampoule shattering on contact to ignite Beyonder reflex."
+    description: "Grants +10 ATK and +12% Crit Chance for battle."
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 10
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.12
+
+  silver_ward_talisman:
+    id: silver_ward_talisman
+    name: "Silver Ward Talisman"
+    sigil: "talisman"
+    sprite: "res://assets/sprites/items/potion_silver_ward_talisman.png"
+    price: 60
+    rarity: "Uncommon"
+    trigger: on_raid_start
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Engraved Evernight charm sewn into the coat lining before breaching a rival crypt."
+    description: "Grants +6 DEF and +25% Trap Resistance."
+    effects:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 6
+      - opcode: stat_mod
+        stat: trap_resist
+        kind: flat
+        value: 0.25
+
+  crimson_firebomb:
+    id: crimson_firebomb
+    name: "Alchemical Firebomb"
+    sigil: "firebomb"
+    sprite: "res://assets/sprites/items/potion_crimson_firebomb.png"
+    price: 75
+    rarity: "Uncommon"
+    trigger: on_elite_or_boss
+    hotkey_usable: true
+    aoe_radius: 2
+    lore: "Volatile amber flask igniting on impact to scorch clusters of dungeon horrors."
+    description: "Deals 42 Fire damage to all monsters within 2 tiles in Roguelike Delve (or +42 burst in Auto-Raid)."
+    effects:
+      - opcode: damage
+        amount: 42
+        damage_type: FIRE
+        target: target
+
+  antidote_tincture:
+    id: antidote_tincture
+    name: "Venom & Bleed Tincture"
+    sigil: "antidote"
+    sprite: "res://assets/sprites/items/potion_antidote_tincture.png"
+    price: 40
+    rarity: "Common"
+    trigger: on_low_hp
+    trigger_threshold: 0.65
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Bitter herbal draught neutralizing miasma toxins and clotting deep wounds."
+    description: "Cleanses POISONED & BLEEDING and restores 25 HP."
+    effects:
+      - opcode: cleanse
+        statuses: ["POISONED", "BLEEDING"]
+      - opcode: heal
+        amount: 25
+        target: self
+
+  fog_blink_tonic:
+    id: fog_blink_tonic
+    name: "Spirit Disruptor & Fog Tonic"
+    sigil: "charm"
+    sprite: "res://assets/sprites/items/potion_fog_blink_tonic.png"
+    price: 80
+    rarity: "Rare"
+    trigger: on_first_hazard
+    hotkey_usable: true
+    aoe_radius: 0
+    lore: "Condensed gray-fog vapor that disarms wards and blurs your silhouette."
+    description: "Grants 2 Trap Disarm charges and +15% Dodge Chance."
+    effects:
+      - opcode: disarm_trap
+        charges: 2
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.15
+
+gear:
+  silver_cane_sword:
+    id: silver_cane_sword
+    name: "Silver-Inlaid Cane Sword"
+    slot: weapon
+    price: 80
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_silver_cane_sword.png"
+    lore: "Gentleman's walking cane concealing a consecrated silver dueling rapier."
+    description: "+4 ATK and +5% Crit Chance."
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 4
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.05
+
+  nighthawk_revolver:
+    id: nighthawk_revolver
+    name: "Nighthawk Six-Shot Revolver"
+    slot: weapon
+    price: 150
+    attack_range: 2
+    sprite: "res://assets/sprites/items/gear_nighthawk_revolver.png"
+    lore: "Heavy-caliber church sidearm loaded with silver-mercury rounds."
+    description: "+7 ATK, +6% Crit Chance, and extends Basic Attack Range to 2 tiles!"
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 7
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.06
+
+  crimson_ritual_halberd:
+    id: crimson_ritual_halberd
+    name: "Crimson Ritual Halberd"
+    slot: weapon
+    price: 210
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_crimson_ritual_halberd.png"
+    lore: "Engraved polearm pulsing with battle-zeal and searing heat."
+    description: "+12 ATK and +8% Crit Chance."
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 12
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.08
+
+  victorian_trenchcoat:
+    id: victorian_trenchcoat
+    name: "Reinforced Trenchcoat"
+    slot: coat
+    price: 80
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_victorian_trenchcoat.png"
+    lore: "Tailored Backlund wool greatcoat lined with boiled leather plates."
+    description: "+20 Max HP and +3 DEF."
+    effects:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: flat
+        value: 20
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 3
+
+  cathedral_vestments:
+    id: cathedral_vestments
+    name: "Evernight Spirit Vestments"
+    slot: coat
+    price: 160
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_cathedral_vestments.png"
+    lore: "Woven with pale silk that slips past ambush triggers and psychic blows."
+    description: "+30 Max HP, +5% Dodge, and +15% Trap Resistance."
+    effects:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: flat
+        value: 30
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.05
+      - opcode: stat_mod
+        stat: trap_resist
+        kind: flat
+        value: 0.15
+
+  brass_plate_corset:
+    id: brass_plate_corset
+    name: "Clockwork Brass Brigandine"
+    slot: coat
+    price: 200
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_brass_plate_corset.png"
+    lore: "Artisan steam-forged armor plates fitted beneath an aristocratic mantle."
+    description: "+45 Max HP and +6 DEF."
+    effects:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: flat
+        value: 45
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 6
+
+  evernight_silver_charm:
+    id: evernight_silver_charm
+    name: "Evernight Silver Charm"
+    slot: charm
+    price: 140
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_evernight_silver_charm.png"
+    lore: "Crescent pendant whispering quiet stillness during bloodletting."
+    description: "Restores +12 HP on every monster kill and +5% Dodge."
+    effects:
+      - opcode: on_kill_heal
+        amount: 12
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.05
+
+  sun_brooch:
+    id: sun_brooch
+    name: "Blazing Sun Brooch"
+    slot: charm
+    price: 220
+    attack_range: 1
+    sprite: "res://assets/sprites/items/gear_sun_brooch.png"
+    lore: "Golden sunburst insignia radiating purifying heat against Abyssal horrors."
+    description: "+6 ATK, +4 DEF, and +10% Crit Chance."
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 6
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 4
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.10

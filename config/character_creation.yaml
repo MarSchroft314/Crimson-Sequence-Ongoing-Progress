@@ -1,0 +1,270 @@
+version: "1.0"
+origins:
+  nighthawk_defector:
+    id: nighthawk_defector
+    name: "Nighthawk Defector"
+    subtitle: "Former Church Investigator"
+    description: "Trained in covert crypt containment beneath Backlund's cathedral wards before breaking your oath."
+    effects:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: flat
+        value: 15
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 3
+    starter_consumables:
+      crimson_vitality_potion: 2
+      sanity_draught: 1
+
+  antiquarian_scholar:
+    id: antiquarian_scholar
+    name: "Antiquarian Scholar"
+    subtitle: "Curator of Forbidden Tomes"
+    description: "Deciphered First Epoch stone tablets, mastering ancient ward glyphs and trap neutralization."
+    effects:
+      - opcode: stat_mod
+        stat: trap_resist
+        kind: flat
+        value: 0.20
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.05
+    starter_consumables:
+      fog_blink_tonic: 2
+      sanity_draught: 1
+
+  clockwork_artificer:
+    id: clockwork_artificer
+    name: "Clockwork Artificer"
+    subtitle: "Steam & Brass Alchemist"
+    description: "Outfitted in reinforced brass filigree and pressurized vials salvaged from Guild foundries."
+    effects:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 3
+      - opcode: stat_mod
+        stat: max_hp
+        kind: flat
+        value: 10
+    starter_consumables:
+      alchemical_stimulant: 2
+      silver_ward_talisman: 1
+
+  tarot_heretic:
+    id: tarot_heretic
+    name: "Tarot Heretic"
+    subtitle: "Seeker Above the Gray Fog"
+    description: "Draws fateful arcana in secret gatherings, wielding uncanny evasion and fortune in dire straits."
+    effects:
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.07
+      - opcode: stat_mod
+        stat: speed
+        kind: flat
+        value: 10
+    starter_consumables:
+      sanity_draught: 1
+      crimson_firebomb: 1
+      fog_blink_tonic: 1
+
+traits:
+  blood_oath:
+    id: blood_oath
+    name: "Blood Oath"
+    description: "Recover vitality whenever you fell an enemy guardian inside a rival sanctum."
+    effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 2
+      - opcode: on_kill_heal
+        amount: 16
+
+  iron_sanity:
+    id: iron_sanity
+    name: "Iron Sanity"
+    description: "Steel discipline against occult whispers grants superior armor and trap resistance."
+    effects:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 3
+      - opcode: stat_mod
+        stat: trap_resist
+        kind: flat
+        value: 0.15
+
+  phantom_reflex:
+    id: phantom_reflex
+    name: "Phantom Reflex"
+    description: "Hair-trigger instincts elevate evasion and strike precision."
+    effects:
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.06
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.06
+
+  soul_siphon:
+    id: soul_siphon
+    name: "Soul Siphon"
+    description: "Drink lingering spirituality from fallen guardians to mend wounds."
+    effects:
+      - opcode: on_kill_heal
+        amount: 22
+
+crests:
+  - id: scarlet_eye
+    name: "The Crimson Eye"
+    motto: "Nothing hides beneath the red moon."
+  - id: clockwork_key
+    name: "Clockwork Key"
+    motto: "Every lock yields to patient gears."
+  - id: shattered_mirror
+    name: "Shattered Mirror"
+    motto: "Truth fractures into seven blades."
+  - id: ashen_crow
+    name: "Ashen Crow"
+    motto: "Omen of ruin upon cathedral spires."
+  - id: iron_chalice
+    name: "Iron Chalice"
+    motto: "Drink deep of trial and ember."
+  - id: crimson_moon
+    name: "Crimson Moon"
+    motto: "Even madness bows to the sequence."
+
+starter_artifacts:
+  - clockwork_monocle
+  - weeping_chalice
+  - silver_pendulum
+
+appearances:
+  hats:
+    - id: top_hat
+      name: "Silk Top Hat"
+      sprite: "res://assets/sprites/hero/hat_top_hat.png"
+    - id: plague_hood
+      name: "Plague Hood"
+      sprite: "res://assets/sprites/hero/hat_plague_hood.png"
+    - id: tricorne
+      name: "Corsair Tricorne"
+      sprite: "res://assets/sprites/hero/hat_tricorne.png"
+    - id: crown
+      name: "Gilded Circlet"
+      sprite: "res://assets/sprites/hero/hat_crown.png"
+  coats:
+    - id: crimson
+      name: "Crimson Trench"
+      color: "#991b1b"
+    - id: obsidian
+      name: "Obsidian Tailcoat"
+      color: "#272534"
+    - id: midnight
+      name: "Midnight Navy"
+      color: "#1e3a5f"
+    - id: emerald
+      name: "Evernight Emerald"
+      color: "#065f46"
+  weapons:
+    - id: silver_cane_sword
+      name: "Silver Cane Sword"
+      sprite: "res://assets/sprites/hero/wpn_silver_cane_sword.png"
+    - id: nighthawk_revolver
+      name: "Nighthawk Revolver"
+      sprite: "res://assets/sprites/hero/wpn_nighthawk_revolver.png"
+    - id: crimson_ritual_halberd
+      name: "Ritual Halberd"
+      sprite: "res://assets/sprites/hero/wpn_crimson_ritual_halberd.png"
+
+presets:
+  - id: klein_moretti
+    name: "Klein Moretti"
+    subtitle: "The Fool's Shadow"
+    dungeon_name: "Gray Fog Watchtower"
+    pathway_id: veil_of_mirrors
+    origin_id: nighthawk_defector
+    trait_id: phantom_reflex
+    crest_id: scarlet_eye
+    starter_artifact_id: clockwork_monocle
+    appearance:
+      hat: top_hat
+      coat: obsidian
+      weapon: silver_cane_sword
+  - id: audrey_hall
+    name: "Audrey Hall"
+    subtitle: "Justice of Backlund"
+    dungeon_name: "Gilded Manor Sanctum"
+    pathway_id: abyssal_whisper
+    origin_id: tarot_heretic
+    trait_id: soul_siphon
+    crest_id: crimson_moon
+    starter_artifact_id: silver_pendulum
+    appearance:
+      hat: crown
+      coat: emerald
+      weapon: nighthawk_revolver
+  - id: alger_wilson
+    name: "Alger Wilson"
+    subtitle: "The Hanged Man Corsair"
+    dungeon_name: "Tempest Galleon Vault"
+    pathway_id: storm_sovereign
+    origin_id: clockwork_artificer
+    trait_id: blood_oath
+    crest_id: iron_chalice
+    starter_artifact_id: weeping_chalice
+    appearance:
+      hat: tricorne
+      coat: midnight
+      weapon: crimson_ritual_halberd
+  - id: derrick_berg
+    name: "Derrick Berg"
+    subtitle: "The Sun of Silver City"
+    dungeon_name: "Sunlit Spire Citadel"
+    pathway_id: eternal_sun
+    origin_id: nighthawk_defector
+    trait_id: iron_sanity
+    crest_id: scarlet_eye
+    starter_artifact_id: clockwork_monocle
+    appearance:
+      hat: crown
+      coat: crimson
+      weapon: crimson_ritual_halberd
+  - id: azik_eggers
+    name: "Azik Eggers"
+    subtitle: "Consul of Pale Death"
+    dungeon_name: "Balam Mausoleum"
+    pathway_id: pale_death
+    origin_id: antiquarian_scholar
+    trait_id: soul_siphon
+    crest_id: ashen_crow
+    starter_artifact_id: silver_pendulum
+    appearance:
+      hat: plague_hood
+      coat: emerald
+      weapon: silver_cane_sword
+
+rival_lore:
+  lord_vance:
+    name: "Lord Vance of Backlund"
+    title: "Mirror Archon · Demigod Owner"
+    portrait: "res://assets/sprites/portraits/lord_vance.png"
+    bio: "Demigod master of the Fogbound Cellar, guarding brass relics with Clockwork Hounds, Mirror Phantoms, and six floating mirrors."
+  inquisitor_elena:
+    name: "Lady Elena Blackwood"
+    title: "Cinder Seraph · Demigod Owner"
+    portrait: "res://assets/sprites/portraits/inquisitor_elena.png"
+    bio: "Winged Demigod of the Sanctum of Cinder commanding Stone Gargoyles, Pyre Duelists, and solar-flame greatsword waves."
+  archon_malakor:
+    name: "Archon Malakor"
+    title: "Abyssal Sovereign · Demigod Owner"
+    portrait: "res://assets/sprites/portraits/archon_malakor.png"
+    bio: "Crowned Third-Eye Demigod hoarding Grade-1 Moon relics, flanked by Abominations, Abyss Inquisitors, and void tendrils."

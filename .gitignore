@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.pgdata/
+.pgdata_live/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
+*.log
+
+# Godot 4
+.godot/
+export_presets.cfg

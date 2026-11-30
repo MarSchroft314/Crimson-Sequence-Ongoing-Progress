@@ -1,0 +1,322 @@
+version: "1.0"
+artifacts:
+  clockwork_monocle:
+    id: clockwork_monocle
+    name: "Clockwork Monocle"
+    grade: 3
+    corruption_cost: 15
+    sigil: "monocle"
+    lore: "Brass eyepiece etched with tiny astronomical dials that predict ambush trajectories."
+    buff_summary: "+10% Guardian Crit Chance (and grants 1 Trap Disarm when worn by a Raider)"
+    drawback_summary: "Backlash Tick: Deals 3 self-damage to active Guardians per turn from ocular strain."
+    buffs:
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.10
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: disarm_trap
+        charges: 1
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.08
+    drawbacks:
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 3
+            damage_type: OCCULT
+
+  weeping_chalice:
+    id: weeping_chalice
+    name: "Weeping Chalice"
+    grade: 3
+    corruption_cost: 20
+    sigil: "chalice"
+    lore: "Silver communion cup forever brimming with warm crimson tears."
+    buff_summary: "+12% Guardian Max HP & +3 Guardian ATK"
+    drawback_summary: "Blood Tithe: Saps 4 HP from the Dungeon Core at raid start and burns defenders for 2 dmg/tick."
+    buffs:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: pct
+        value: 0.12
+        target: all_defenders
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 3
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: on_kill_heal
+        amount: 12
+    drawbacks:
+      - trigger: on_raid_start
+        effects:
+          - opcode: core_damage
+            amount: 6
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 2
+            damage_type: CORRUPTION
+
+  silver_pendulum:
+    id: silver_pendulum
+    name: "Silver Pendulum"
+    grade: 3
+    corruption_cost: 18
+    sigil: "pendulum_art"
+    lore: "Diviner's chain swinging toward buried veins of spirituality."
+    buff_summary: "+10% Guardian Dodge & +2 Guardian DEF"
+    drawback_summary: "Dizziness Hex: Deals 3 Mind backlash to defenders every 3rd tick."
+    buffs:
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.10
+        target: all_defenders
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 2
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: trap_resist
+        kind: flat
+        value: 0.15
+    drawbacks:
+      - trigger: on_every_3_ticks
+        effects:
+          - opcode: self_damage
+            amount: 5
+            damage_type: MIND
+
+  lantern_of_whispering_ash:
+    id: lantern_of_whispering_ash
+    name: "Lantern of Whispering Ash"
+    grade: 2
+    corruption_cost: 30
+    sigil: "lantern"
+    lore: "Emits pale grey-fog luminescence that sharpens undead blades while charring stone."
+    buff_summary: "+18% Guardian ATK"
+    drawback_summary: "Ash Erosion: Deals 5 self-damage to active Guardians each tick and fractures Core by 4 HP."
+    buffs:
+      - opcode: stat_mod
+        stat: atk
+        kind: pct
+        value: 0.18
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: pct
+        value: 0.12
+    drawbacks:
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 5
+            damage_type: FIRE
+      - trigger: on_raid_start
+        effects:
+          - opcode: core_damage
+            amount: 8
+
+  mirror_of_the_pale_duke:
+    id: mirror_of_the_pale_duke
+    name: "Mirror of the Pale Duke"
+    grade: 2
+    corruption_cost: 35
+    sigil: "pale_mirror"
+    lore: "Gilded hand-mirror reflecting an aristocratic specter who demands blood tribute."
+    buff_summary: "+5 Guardian DEF & +15% Guardian Crit"
+    drawback_summary: "Spectral Tax: Curses active defenders periodically (-5 HP every 3 ticks) and weakens Core armor."
+    buffs:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 5
+        target: all_defenders
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.15
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: dodge_chance
+        kind: flat
+        value: 0.08
+    drawbacks:
+      - trigger: on_every_3_ticks
+        effects:
+          - opcode: self_damage
+            amount: 8
+            damage_type: OCCULT
+
+  grimoire_of_stolen_names:
+    id: grimoire_of_stolen_names
+    name: "Grimoire of Stolen Names"
+    grade: 2
+    corruption_cost: 38
+    sigil: "grimoire"
+    lore: "Human-parchment folio murmuring true names of forgotten Beyonders."
+    buff_summary: "+20% Guardian Max HP & +4 Guardian ATK"
+    drawback_summary: "Sanity Drain: Inflicts 6 Mind damage per tick to defenders and 10 Core fracture on start."
+    buffs:
+      - opcode: stat_mod
+        stat: max_hp
+        kind: pct
+        value: 0.20
+        target: all_defenders
+      - opcode: stat_mod
+        stat: atk
+        kind: flat
+        value: 4
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.10
+    drawbacks:
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 6
+            damage_type: MIND
+      - trigger: on_raid_start
+        effects:
+          - opcode: core_damage
+            amount: 10
+
+  crown_of_the_crimson_moon:
+    id: crown_of_the_crimson_moon
+    name: "Crown of the Crimson Moon"
+    grade: 1
+    corruption_cost: 55
+    sigil: "crown"
+    lore: "Grade-1 relic forged from coagulated moonlight; empowers legions while rotting its sanctum."
+    buff_summary: "+25% Guardian ATK & +20% Guardian Max HP"
+    drawback_summary: "Moon Madness: Burns defenders for 9 Corruption damage/tick and fractures Core by 18 HP."
+    buffs:
+      - opcode: stat_mod
+        stat: atk
+        kind: pct
+        value: 0.25
+        target: all_defenders
+      - opcode: stat_mod
+        stat: max_hp
+        kind: pct
+        value: 0.20
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: atk
+        kind: pct
+        value: 0.18
+    drawbacks:
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 9
+            damage_type: CORRUPTION
+      - trigger: on_raid_start
+        effects:
+          - opcode: core_damage
+            amount: 18
+
+  bell_of_the_sunken_cathedral:
+    id: bell_of_the_sunken_cathedral
+    name: "Bell of the Sunken Cathedral"
+    grade: 1
+    corruption_cost: 60
+    sigil: "bell"
+    lore: "Every silent toll shakes the spirit world, shattering invader and defender alike."
+    buff_summary: "+8 Guardian DEF & +15% Guardian Crit"
+    drawback_summary: "Resonant Collapse: Inflicts 10 Corruption backlash/tick on defenders and 20 Core damage at raid start."
+    buffs:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 8
+        target: all_defenders
+      - opcode: stat_mod
+        stat: crit_chance
+        kind: flat
+        value: 0.15
+        target: all_defenders
+    raider_passive_effects:
+      - opcode: stat_mod
+        stat: def
+        kind: flat
+        value: 5
+    drawbacks:
+      - trigger: on_tick
+        effects:
+          - opcode: self_damage
+            amount: 10
+            damage_type: CORRUPTION
+      - trigger: on_raid_start
+        effects:
+          - opcode: core_damage
+            amount: 20
+
+corruption_tiers:
+  - id: STABLE
+    name: "Stable Seal"
+    min_score: 0
+    max_score: 49
+    color: "#10b981"
+    description: "Sealed artifacts remain docile within their chalked wards."
+    surge_chance_per_tick: 0.0
+    effects: []
+
+  - id: WHISPERING
+    name: "Whispering Wards"
+    min_score: 50
+    max_score: 79
+    color: "#d97706"
+    description: "Faint murmurs leak through stone; minor psychic backlash threatens defenders."
+    surge_chance_per_tick: 0.12
+    effects:
+      - opcode: self_damage
+        amount: 6
+        damage_type: CORRUPTION
+
+  - id: UNSTABLE
+    name: "Unstable Seal"
+    min_score: 80
+    max_score: 109
+    color: "#ea580c"
+    description: "Wards crack under hoarded power; surges damage defenders and crack the Core."
+    surge_chance_per_tick: 0.24
+    effects:
+      - opcode: self_damage
+        amount: 10
+        damage_type: CORRUPTION
+      - opcode: core_damage
+        amount: 6
+
+  - id: ABYSSAL_BREACH
+    name: "Abyssal Breach"
+    min_score: 110
+    max_score: 9999
+    color: "#ef4444"
+    description: "Catastrophic occult overload! Hoarded relics revolt, stunning guardians and shattering the Dungeon Core."
+    surge_chance_per_tick: 0.42
+    effects:
+      - opcode: self_damage
+        amount: 16
+        damage_type: CORRUPTION
+      - opcode: core_damage
+        amount: 12
+      - opcode: apply_status
+        status: STUNNED
+        duration: 1
+        potency: 1
+        target: all_defenders
